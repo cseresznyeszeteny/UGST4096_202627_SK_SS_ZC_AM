@@ -2,6 +2,8 @@
 
 **Population change and age structure between the last two censuses in Hungary, Georgia, Nepal and Greece**
 
+*UGST4096 Data Visualization · Fall 2026 · Central European University, Vienna, Austria*
+
 This project compares four countries that are at different stages of the demographic transition. Hungary is shrinking and ageing, Georgia is shaped by emigration and the pull of Tbilisi, Nepal is still young and growing while people move from the hills to the plains and the Kathmandu Valley, and Greece lost population in every mainland region between 2011 and 2021, while Attica held almost steady and the South Aegean islands grew. For each country it looks at where the population grew or shrank between the last two censuses, how much of the growth went to the capital region, and how the age structure differs.
 
 The repository contains the raw census and boundary downloads, one Python notebook that turns them into clean files for visualisation in Tableau, the documentation of those files, and the Tableau work of the midterm and final projects.
@@ -11,7 +13,7 @@ The repository contains the raw census and boundary downloads, one Python notebo
 | Part | Countries | Team |
 |---|---|---|
 | **Midterm** | Hungary, Georgia, Nepal | Shiwam KC (Nepal), Sandro Siebenkees (Georgia), Zeteny Cseresznyes (Hungary) |
-| **Final** | Hungary, Greece | Afroditi Moirasgenti, Zeteny Cseresznyes |
+| **Final** | Hungary, Greece | Afroditi Moirasgenti (Greece), Zeteny Cseresznyes (Hungary)|
 
 ## Countries and regions
 
