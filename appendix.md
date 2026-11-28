@@ -1,44 +1,52 @@
 # Appendix: Data sources, unit lists and name mappings
 
-*Companion to `README.md`. Last updated: 25 Oct 2026.*
+*Companion to `README.md`. Last updated: 28 Nov 2026.*
 
-This appendix collects every fact the data builder needs to build the master file (`data/processed/HU-GE-NE_census.csv`): which file holds what, how each unit is named in each source, how units are merged, and which checks have already passed. All population figures below were read directly from the raw files.
+This appendix collects every fact the data builder needs to build the master file (`data/processed/HU-GE-NE-GR_census.csv`): which file holds what, how each unit is named in each source, how units are merged, and which checks have already passed. All population figures below were read directly from the raw files.
 
 ---
 
 ## A1. File inventory
 
-### Census data (`data/raw/census/`)
+The raw files are kept in one folder per country. They were renamed on 28 Nov 2026 to a common pattern (`census_<years>_…` and `boundaries_<provider>_…`); their contents are unchanged, and `data/raw/README.md` lists each file's original download name.
+
+### Census data (`data/raw/<country>/census_…`)
 
 | File | Country, census | Content | Status |
 |---|---|---|---|
-| `hungary_2001-2011-2022_pop_age_sex_varmegye.xlsx` | Hungary 2001, 2011, 2022 | KSH table WBS002 *A népesség neme, életkora vármegyénként*, Excel export (sheet *Adattábla*; sheet *Adatlap* holds the source link). County names; single years, 5-year groups, `85–`, by sex | **Source file for Hungary.** Downloaded 25 Oct 2026 |
-| `georgia_2014_pop_age_sex_mkhare.csv` | Georgia 2014 | Geostat: population by region, 5-year age group (to 85+), sex, urban/rural | Source file |
-| `georgia_2024_pop_age_sex_mkhare.csv` | Georgia 2024 | Geostat: population by region **and municipality**, 5-year age group (to 85+), sex, urban/rural (as of 14 Nov 2024) | Source file |
-| `district-profile-census-2011/` | Nepal 2011 | NSO district profiles, one Excel file per district (75), unpacked from the downloaded zip. Table 2.2 on sheet `Ind02L`, district totals in rows 8–10 (both sexes, male, female), 5-year groups to **75+** | Source file (offline copy; NSO servers down) |
-| `Population Census_National Report_English.pdf` | Nepal 2021 | NPHC 2021 National Report, Vol. 01 (reprint May 2023). Table 18, report pp. 84–135 = PDF pp. 99–150; the notebook extracts it directly (Steps 5–7) | Source file for 2021 |
+| `hungary/census_2001-2011-2022_pop_age_sex_varmegye.xlsx` | Hungary 2001, 2011, 2022 | KSH table WBS002 *A népesség neme, életkora vármegyénként*, Excel export (sheet *Adattábla*; sheet *Adatlap* holds the source link). County names; single years, 5-year groups, `85–`, by sex | **Source file for Hungary.** Downloaded 25 Oct 2026 |
+| `georgia/census_2014_pop_age_sex_mkhare.csv` | Georgia 2014 | Geostat: population by region, 5-year age group (to 85+), sex, urban/rural | Source file |
+| `georgia/census_2024_pop_age_sex_mkhare.csv` | Georgia 2024 | Geostat: population by region **and municipality**, 5-year age group (to 85+), sex, urban/rural (as of 14 Nov 2024) | Source file |
+| `nepal/census_2011_district_profiles/` | Nepal 2011 | NSO district profiles, one Excel file per district (75), unpacked from the downloaded zip. Table 2.2 on sheet `Ind02L`, district totals in rows 8–10 (both sexes, male, female), 5-year groups to **75+** | Source file (offline copy; NSO servers down) |
+| `nepal/census_2021_national_report.pdf` | Nepal 2021 | NPHC 2021 National Report, Vol. 01 (reprint May 2023). Table 18, report pp. 84–135 = PDF pp. 99–150; the notebook extracts it directly (Steps 5–7) | Source file for 2021 |
+| `greece/census_2011_pop_age_sex_nuts.csv` | Greece 2011 | Eurostat Census Hub, hypercube HC55 (figures from ELSTAT): population by NUTS 0–3 area, age (single years, 5-year groups to `Y_GE100`, wider bands) and sex (`M`, `F`, `T`), long format (`GEO`, `AGE`, `SEX`, `TIME`, `PROVIDER`, `VALUE`, `FLAGS`, `FOOTNOTES`); NUTS 2010 codes. The footnote column contains unquoted commas | Source file. Downloaded 27 Nov 2026 (originally `csvoutput_HC55_…csv`) |
+| `greece/census_2021_pop_age_sex_nuts.csv` | Greece 2021 | Eurostat Census Hub, table HC02 (figures from ELSTAT): same layout, 5-year groups and wider bands only; NUTS 2016 codes | Source file. Downloaded 27 Nov 2026 (originally `csvoutput_DF_HC02_2021_…csv`) |
 
 Files removed because the notebook does not use them: the KSH CSV export (`…varmegye.csv`, same figures as the Excel file with NUTS codes), the Georgian national single-year table, the original zip of the Nepal 2011 profiles (its unpacked folder is kept) and a first extraction of Table 18 to CSV (the notebook now extracts the table itself).
 
-### Boundary files (`data/raw/geo/`)
+### Boundary files (`data/raw/<country>/boundaries_…`)
 
 | File | Country | Layer to use | Units | Status |
 |---|---|---|---|---|
-| `hun_admin_boundaries.geojson.zip` | Hungary | `hun_admin1.geojson` (plain layer, A10) | 20 (19 counties + Budapest) | OK. HDX COD-AB |
-| `geoBoundaries-GEO-ADM1-all.zip` | Georgia | `geoBoundaries-GEO-ADM1.geojson` (or `_simplified`) | 12 (11 + Abkhazia); no separate Tskhinvali unit | OK. geoBoundaries |
-| `npl_admin_boundaries.geojson.zip` | Nepal | `npl_admin2.geojson` (plain layer, 16 MB, A10) | 77 districts, all `Polygon` | OK. HDX COD-AB, source: Survey Department of Nepal, `valid_on` 2024-03-14, version v02. https://data.humdata.org/dataset/cod-ab-npl |
+| `hungary/boundaries_hdx_cod-ab.geojson.zip` | Hungary | `hun_admin1.geojson` (plain layer, A10) | 20 (19 counties + Budapest) | OK. HDX COD-AB |
+| `georgia/boundaries_geoboundaries_adm1.zip` | Georgia | `geoBoundaries-GEO-ADM1.geojson` (or `_simplified`) | 12 (11 + Abkhazia); no separate Tskhinvali unit | OK. geoBoundaries |
+| `nepal/boundaries_hdx_cod-ab.geojson.zip` | Nepal | `npl_admin2.geojson` (plain layer, 16 MB, A10) | 77 districts, all `Polygon` | OK. HDX COD-AB, source: Survey Department of Nepal, `valid_on` 2024-03-14, version v02. https://data.humdata.org/dataset/cod-ab-npl |
+| `greece/boundaries_simplemaps_regions.geojson` | Greece | single layer, name column `name` | 14 (13 regions + Mount Athos `Ayion Oros`) | OK. simplemaps.com (originally `gr.json`); valid shapes and a clean coverage |
+| `greece/not_used/boundaries_carto_regions.geojson` | Greece | — | 13 regions | **Not used:** neighbouring regions overlap slightly (A11) |
 
 Notes:
 - The earlier geoBoundaries Nepal file (`geoBoundaries-NPL-ADM2-all.zip`) was **removed**. It was traced from Wikimedia Commons (boundaries "representative of 2006"), had 75 polygons with two "Bara" and two "Saptari", and was missing Parsa, Siraha and Rupandehi.
 - The HDX `_em` layers (edge-matched to neighbouring countries' borders) are not used.
 - **Pest is invalid in the HDX Hungary file:** its outer border touches itself in one point (18.9353 E, 47.5226 N). The notebook repairs it with `make_valid` (area unchanged) before simplifying.
 
-### Outputs (`data/processed/`), written by `prep/prep_data.ipynb`
+### Outputs (`data/processed/`), written by `data_prep/prep_data.ipynb`
 
 | File | Content |
 |---|---|
-| `HU-GE-NE_census.csv` | 3 424 rows (Hungary 640, Georgia 384 incl. Abkhazia's 32 empty rows, Nepal 2 400) × 29 columns: identifiers, labels and population columns, then the features (see `data/processed/codebook.md`) |
-| `HU-GE-NE_map.geojson` | 107 shapes (Hungary 20, Georgia 12, Nepal 75 after merging), columns `Country`, `Map_key`, `geometry`; borders simplified with `simplify_coverage` at 0.005° (about 500 m), keeping shared borders gap-free; coordinates at 5 decimals; 453 KB |
+| `HU-GE-NE-GR_census.csv` | 3 840 rows (Hungary 640, Georgia 384 incl. Abkhazia's 32 empty rows, Nepal 2 400, Greece 416) × 29 columns: identifiers, labels and population columns, then the features (see `data/processed/codebook.md`) |
+| `HU-GE-NE-GR_map.geojson` | 120 shapes (Hungary 20, Georgia 12, Nepal 75, Greece 13 after merging), columns `Country`, `Map_key`, `geometry`; borders simplified with `simplify_coverage` at 0.005° (about 500 m), keeping shared borders gap-free; coordinates at 5 decimals; 581 KB |
+| `HU-GR_census.csv`, `HU-GR_map.geojson` | Hungary–Greece subset of the two files above (Step 32, final project): 1 056 rows × 29 columns and 33 shapes, values unchanged; 269 KB and 247 KB |
+| `HU-GE-NE_census.csv`, `HU-GE-NE_map.geojson` | Subset without Greece (Step 32, midterm project): 3 424 rows × 29 columns and 107 shapes; identical to the files the midterm workbooks were built on; 858 KB and 453 KB |
 
 ---
 
@@ -49,6 +57,7 @@ Notes:
 | Hungary | 2011 | 2022 | 11 | `2011`, `2022` |
 | Georgia | 2014 | 2024 | 10 | `2014`, `2024` |
 | Nepal | 2011 | 2021 | 10 | `2011`, `2021` |
+| Greece | 2011 | 2021 | 10 | `2011`, `2021` |
 
 $t$ = latest census year − previous census year.
 
@@ -70,6 +79,10 @@ $t$ = latest census year − previous census year.
 | | Visual spot checks against page images (Kathmandu, Bhaktapur, Humla, Jumla, Baglung, Rolpa, Syangja, Kanchanpur) | Passed |
 | | The 77 districts add up to the official national total | Passed: 29 164 578 (14 253 551 male, 14 911 027 female) |
 | Nepal map (HDX) | All 77 map names match the 2021 data names (after "(East)" → "East") | Passed |
+| Greece 2011 (Census Hub) | In every region the 5-year cells (male + female) add up to the published total; the 13 regions add up to the national total | Passed: 10 816 286 (exact) |
+| Greece 2021 (Census Hub) | The same | **Within 50 persons, not exact:** largest region difference 17; national 10 482 500 against the published 10 482 487 (+13) |
+| | Each 2011 → 2021 code pair is plausible (change below ±15 %) | Passed: changes from −10.3 % (West Macedonia) to +6.1 % (South Aegean) |
+| Greece map (simplemaps) | Valid shapes, clean coverage, unchanged area after dissolving Athos | Passed |
 
 ---
 
@@ -83,8 +96,9 @@ Master-file groups (the same for all countries, with 75+ as the top group becaus
 | Georgia 2014, 2024 | `0-4` … `80-84`, `85+` | `75-79` + `80-84` + `85+` | Region total rows |
 | Nepal 2011 (`Ind02L`) | `00 - 04` … `70 - 74`, `75 +` | already `75 +` | Column D (total) |
 | Nepal 2021 (PDF Table 18) | `00-04 Yrs.` … `90-94 Yrs.`, `95+ Yrs.`, `All Ages` | `75-79` + `80-84` + `85-89` + `90-94` + `95+` | `All Ages` |
+| Greece 2011, 2021 (Census Hub) | `Y_LT5` (= 0–4), `Y5-9` … `Y95-99`, `Y_GE100` | `Y75-79` + … + `Y95-99` + `Y_GE100` | `TOTAL`, single years (2011), wider bands (`Y_LT15`, `Y15-29`, `Y65-84`, `Y_GE85`, …) |
 
-Sex labels: Hungary `Férfi` / `Nő` (`Összesen` = both, drop); Georgia "Males"/"Females" (2014 file: "Male"/"Female"); Nepal `Male` / `Female`. All become `Male` / `Female`.
+Sex labels: Hungary `Férfi` / `Nő` (`Összesen` = both, drop); Georgia "Males"/"Females" (2014 file: "Male"/"Female"); Nepal `Male` / `Female`; Greece `M` / `F` (`T` = both, drop). All become `Male` / `Female`.
 
 ---
 
@@ -275,6 +289,7 @@ The two Geostat files label two regions differently, and the map uses its own sh
 | Hungary | Budapest | Budapest, Pest |
 | Georgia | Tbilisi | Tbilisi (no wider unit) |
 | Nepal | Kathmandu | Kathmandu, Lalitpur, Bhaktapur |
+| Greece | Attica | Attica (Athens has no unit of its own at NUTS 2) |
 
 All other units: `No`.
 
@@ -284,8 +299,10 @@ All other units: `No`.
 
 | Point | Decision |
 |---|---|
-| **`Map_key`** | **Map-file names**, copied exactly: the "Map name" columns of A6 (Nepal), A7 (Georgia) and A8 (Hungary). The two dissolved Nepali polygons are named **`Nawalparasi`** and **`Rukum`** (set when dissolving), the same as their `Region` |
+| **`Map_key`** | **Map-file names**, copied exactly: the "Map name" columns of A6 (Nepal), A7 (Georgia), A8 (Hungary) and A11 (Greece). The two dissolved Nepali polygons are named **`Nawalparasi`** and **`Rukum`** (set when dissolving), the same as their `Region` |
 | Georgian `Region` names | As in A7 |
+| Greek regional level | NUTS 2 (13 regions); the 2011 codes renamed to the 2021 codes; Mount Athos in Central Macedonia (A11) |
+| Greek boundary file | `greece/boundaries_simplemaps_regions.geojson` (A11) |
 | Province of merged Nepali districts | Larger half in 2021: Nawalparasi → Lumbini, Rukum → Karnali (A5) |
 | HDX layer for Hungary and Nepal | Plain layers (`hun_admin1.geojson`, `npl_admin2.geojson`). Neighbouring countries are not drawn, so edge-matching doesn't matter |
 
@@ -296,3 +313,34 @@ All other units: `No`.
 | Hungary | No accents, spaces instead of hyphens, "Pest megye", old name "Csongrad" | `Gyor Moson Sopron`, `Pest megye`, `Csongrad` |
 | Georgia | En dash in one name; short names | `Samtskhe–Javakheti`, `Tbilisi`, `Adjara` |
 | Nepal | Merged polygons renamed when dissolving | `Nawalparasi`, `Rukum` |
+| Greece | Transliterated Greek names, accents in one; Athos dissolved into Central Macedonia | `Stereá Elláda`, `Kentriki Makedonia` |
+
+---
+
+## A11. Region names: Greece
+
+`Region` = the English name of the region (*periferia*, NUTS 2). The census files have only NUTS codes; the map (simplemaps) has only transliterated Greek names, one of them with accents. The 2011 file uses the **NUTS 2010** codes, the 2021 file the **NUTS 2016** codes; the borders of the 13 regions did not change, only nine codes did (NUTS 2013 recoding).
+
+| `Region` | 2011 code (NUTS 2010) | 2021 code (NUTS 2016) | Map name (`name`) | 2011 population | 2021 population |
+|---|---|---|---|---|---|
+| Attica | EL30 | EL30 | Attiki | 3 828 434 | 3 814 065 |
+| North Aegean | EL41 | EL41 | Voreio Aigaio | 199 231 | 194 940 |
+| South Aegean | EL42 | EL42 | Notio Aigaio | 309 015 | 327 806 |
+| Crete | EL43 | EL43 | Kriti | 623 065 | 624 427 |
+| East Macedonia and Thrace | EL11 | EL51 | Anatoliki Makedonia kai Thraki | 608 182 | 562 200 |
+| Central Macedonia | EL12 | EL52 | Kentriki Makedonia (+ `Ayion Oros`, dissolved) | 1 882 108 | 1 795 695 |
+| West Macedonia | EL13 | EL53 | Dytiki Makedonia | 283 689 | 254 589 |
+| Epirus | EL21 | EL54 | Ipeiros | 336 856 | 319 990 |
+| Thessaly | EL14 | EL61 | Thessalia | 732 762 | 688 259 |
+| Ionian Islands | EL22 | EL62 | Ionioi Nisoi | 207 855 | 204 533 |
+| Western Greece | EL23 | EL63 | Dytiki Ellada | 679 796 | 648 219 |
+| Central Greece | EL24 | EL64 | `Stereá Elláda` (**with accents**) | 547 390 | 508 258 |
+| Peloponnese | EL25 | EL65 | Peloponnisos | 577 903 | 539 519 |
+| **Total** | | | | **10 816 286** | **10 482 500** |
+
+Populations are the sums of the age × sex cells; 2021 includes Mount Athos in Central Macedonia.
+
+- **Mount Athos** (*Agio Oros*, a self-governed monastic community, men only). **2011:** included in Central Macedonia (`EL12`, Chalkidiki `EL127`) by the source, for confidentiality reasons (flag `d`); its own codes `ELS`, `ELSS`, `ELSSS` hold only `:`, and `ELZZ` is 0. **2021:** published on its own as `ELZ` / `ELZZ` / `ELZZZ` (1 744 men in the total row, 1 757 when the age cells are added up). The notebook adds the 2021 cells to Central Macedonia, and dissolves the map's separate `Ayion Oros` shape into `Kentriki Makedonia`.
+- **Do not use NUTS 3:** between the two files Attica was split from 1 unit (`EL300`) into 7, and some units in Epirus and the Peloponnese were merged, so the 51 units of 2011 and the 52 of 2021 do not match one to one.
+- **2021 is not exactly additive:** the age × sex cells differ from the published totals by up to about 20 persons per region (13 nationally), most likely because of ELSTAT's confidentiality adjustment. The output is built from the cells.
+- The CARTO-based file `greece/not_used/boundaries_carto_regions.geojson` (13 regions, English names) is **not used**: its regions overlap slightly (about 1.7 km² between Western Greece and the Peloponnese), so the borders cannot be simplified without gaps or overlaps.
