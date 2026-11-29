@@ -39,7 +39,7 @@ Notes:
 - The HDX `_em` layers (edge-matched to neighbouring countries' borders) are not used.
 - **Pest is invalid in the HDX Hungary file:** its outer border touches itself in one point (18.9353 E, 47.5226 N). The notebook repairs it with `make_valid` (area unchanged) before simplifying.
 
-### Outputs (`data/processed/`), written by `data_prep/prep_data.ipynb`
+### Outputs (`data/processed/`), written by `preperation/prep_data.ipynb`
 
 | File | Content |
 |---|---|

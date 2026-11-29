@@ -31,15 +31,16 @@ The regional units were chosen so that they have roughly the same *population si
 ```
 ├── README.md                this file
 ├── appendix.md              detailed reference: file inventory, checks, age-group and name mappings, unit lists
-├── data_prep/
+├── preperation/
 │   └── prep_data.ipynb      data preparation notebook (raw -> processed)
-├── midterm/                 midterm project (Hungary, Georgia, Nepal), one folder per team member's country
-│   ├── hungary/             datavisu_mt_visu_Cseresznyes.twbx (Tableau)
-│   ├── georgia/             datavisu_mt_visu_Siebenkees.twbx (Tableau), datavisu_mt_code_Siebenkees.ipynb and its output GE-NE_cohorts.csv
-│   └── nepal/               datavisu_mt_visu_KC.twbx (Tableau)
-├── final/                   final project (Hungary, Greece)
-│   ├── hungary/
-│   └── greece/
+├── visualizations/          the Tableau work, one folder per team member's country
+│   ├── midterm/             midterm project (Hungary, Georgia, Nepal)
+│   │   ├── hungary/         datavisu_mt_visu_Cseresznyes.twbx (Tableau)
+│   │   ├── georgia/         datavisu_mt_visu_Siebenkees.twbx (Tableau), datavisu_mt_code_Siebenkees.ipynb and its output GE-NE_cohorts.csv
+│   │   └── nepal/           datavisu_mt_visu_KC.twbx (Tableau)
+│   └── final/               final project (Hungary, Greece)
+│       ├── hungary/
+│       └── greece/
 └── data/
     ├── raw/                 original downloads (contents unchanged, files renamed), one folder per country
     │   ├── README.md        what each file is, where it came from and which notebook step reads it
@@ -84,7 +85,7 @@ Population is the usually resident population as published by each statistics of
 
 ## What the notebook does
 
-`data_prep/prep_data.ipynb` reads only `data/raw/` and works in 32 explained steps:
+`preperation/prep_data.ipynb` reads only `data/raw/` and works in 32 explained steps:
 
 1. **Census data.** Nepal 2021 is extracted directly from the PDF report and checked against its printed percentages. Nepal 2011 is read from the 75 district workbooks. Georgia, Hungary and Greece are read from the statistics-office (Greece: Eurostat Census Hub) exports. All sources are brought to the same format: 16 five-year age groups (the oldest is 75+, because Nepal 2011 stops there) by sex, per region and census.
 2. **Harmonising units.** Two Nepali districts (Nawalparasi and Rukum) were split in two after 2011; their 2021 halves are added back together so both censuses use the same 75 districts. Greece's 2011 region codes (NUTS 2010) are renamed to the 2021 codes (NUTS 2016; same borders), and Mount Athos, published separately only in 2021, is added to Central Macedonia. Region names are cleaned, and each region gets a `Map_key` that matches the name in the boundary file.
@@ -113,15 +114,15 @@ Each census file is joined to its map file on `Country` + `Map_key`. Every colum
    conda activate UGST4096
    python -m ipykernel install --user --name UGST4096 --display-name "Python (UGST4096)"
    ```
-2. Open `data_prep/prep_data.ipynb` with that kernel and run all cells. The first cell installs the libraries it needs (`pandas`, `openpyxl`, `pdfplumber`, `geopandas`, `shapely`, `pyogrio`, `matplotlib`).
+2. Open `preperation/prep_data.ipynb` with that kernel and run all cells. The first cell installs the libraries it needs (`pandas`, `openpyxl`, `pdfplumber`, `geopandas`, `shapely`, `pyogrio`, `matplotlib`).
 
 ## Opening the midterm work
 
 The midterm workbooks were made before Greece was added, and read the files `HU-GE-NE_census.csv` and `HU-GE-NE_map.geojson`. These are still in `data/processed/`, unchanged.
 
-- `midterm/georgia/datavisu_mt_visu_Siebenkees.twbx` and `midterm/nepal/datavisu_mt_visu_KC.twbx` are packaged workbooks with their own copy of the data, and open as they are.
-- `midterm/hungary/datavisu_mt_visu_Cseresznyes.twbx` holds the census data as an extract, but links the map to a folder on the author's computer. If Tableau asks for `HU-GE-NE_map.geojson`, point it to `data/processed/HU-GE-NE_map.geojson`.
-- `midterm/georgia/datavisu_mt_code_Siebenkees.ipynb` makes `GE-NE_cohorts.csv` (cohort change, Georgia and Nepal) from `HU-GE-NE_census.csv`, which it reads from its own folder. To run it again, copy `data/processed/HU-GE-NE_census.csv` next to it, or change the path in its first code cell. Use the file without Greece: the notebook keeps every country with 10 years between censuses, which would now include Greece.
+- `visualizations/midterm/georgia/datavisu_mt_visu_Siebenkees.twbx` and `visualizations/midterm/nepal/datavisu_mt_visu_KC.twbx` are packaged workbooks with their own copy of the data, and open as they are.
+- `visualizations/midterm/hungary/datavisu_mt_visu_Cseresznyes.twbx` holds the census data as an extract, but links the map to a folder on the author's computer. If Tableau asks for `HU-GE-NE_map.geojson`, point it to `data/processed/HU-GE-NE_map.geojson`.
+- `visualizations/midterm/georgia/datavisu_mt_code_Siebenkees.ipynb` makes `GE-NE_cohorts.csv` (cohort change, Georgia and Nepal) from `HU-GE-NE_census.csv`, which it reads from its own folder. To run it again, copy `data/processed/HU-GE-NE_census.csv` next to it, or change the path in its first code cell. Use the file without Greece: the notebook keeps every country with 10 years between censuses, which would now include Greece.
 
 ## Things to keep in mind
 

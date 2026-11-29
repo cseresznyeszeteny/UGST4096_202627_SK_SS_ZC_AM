@@ -5,7 +5,7 @@ The original downloads, **one folder per country**. Their contents are unchanged
 - `census_<census years>_<content>.<ext>`: population counts from the statistics office
 - `boundaries_<provider>_<level>.<ext>`: region borders for the map
 
-Only `data_prep/prep_data.ipynb` reads these files (Step 3 lists every path). Do not edit them; to update a source, replace the file and re-run the notebook. Links to the providers are in the main `README.md`, and the content of each file is described in `appendix.md` (A1).
+Only `preperation/prep_data.ipynb` reads these files (Step 3 lists every path). Do not edit them; to update a source, replace the file and re-run the notebook. Links to the providers are in the main `README.md`, and the content of each file is described in `appendix.md` (A1).
 
 ```
 raw/
