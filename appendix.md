@@ -1,8 +1,8 @@
 # Appendix: Data sources, unit lists and name mappings
 
-*Companion to `README.md`. Last updated: 28 Nov 2026.*
+*Companion to `README.md`. Last updated: 7 Dec 2026.*
 
-This appendix collects every fact the data builder needs to build the master file (`data/processed/HU-GE-NE-GR_census.csv`): which file holds what, how each unit is named in each source, how units are merged, and which checks have already passed. All population figures below were read directly from the raw files.
+This appendix collects every fact the data builder needs to build the master file (`data/processed/HU-GE-NE-GR-CZ_census.csv`): which file holds what, how each unit is named in each source, how units are merged, and which checks have already passed. All population figures below were read directly from the raw files.
 
 ---
 
@@ -21,6 +21,8 @@ The raw files are kept in one folder per country. They were renamed on 28 Nov 20
 | `nepal/census_2021_national_report.pdf` | Nepal 2021 | NPHC 2021 National Report, Vol. 01 (reprint May 2023). Table 18, report pp. 84–135 = PDF pp. 99–150; the notebook extracts it directly (Steps 5–7) | Source file for 2021 |
 | `greece/census_2011_pop_age_sex_nuts.csv` | Greece 2011 | Eurostat Census Hub, hypercube HC55 (figures from ELSTAT): population by NUTS 0–3 area, age (single years, 5-year groups to `Y_GE100`, wider bands) and sex (`M`, `F`, `T`), long format (`GEO`, `AGE`, `SEX`, `TIME`, `PROVIDER`, `VALUE`, `FLAGS`, `FOOTNOTES`); NUTS 2010 codes. The footnote column contains unquoted commas | Source file. Downloaded 27 Nov 2026 (originally `csvoutput_HC55_…csv`) |
 | `greece/census_2021_pop_age_sex_nuts.csv` | Greece 2021 | Eurostat Census Hub, table HC02 (figures from ELSTAT): same layout, 5-year groups and wider bands only; NUTS 2016 codes | Source file. Downloaded 27 Nov 2026 (originally `csvoutput_DF_HC02_2021_…csv`) |
+| `czechia/census_2011_pop_age_sex_nuts.csv` | Czechia 2011 | Eurostat dataset `cens_11ag_r3` (figures from ČSÚ): population by NUTS 0–3 area, age (single years, 5-year groups to `Y_GE100`, wider bands) and sex (`M`, `F`, `T`), SDMX-CSV (`DATAFLOW`, `LAST UPDATE`, `freq`, `age`, `sex`, `unit`, `geo`, `TIME_PERIOD`, `OBS_VALUE`, `OBS_FLAG`, `CONF_STATUS`); Czech codes only. Age cells add up to 35 627 less than the totals (age not stated, A12) | Source file. Downloaded through the Eurostat API on 7 Dec 2026 |
+| `czechia/census_2021_pop_age_sex_nuts.csv` | Czechia 2021 | Eurostat Census Hub, table HC02 (figures from ČSÚ): the same layout as the Greek files; NUTS 0–3 and `CZZZZ` (extra-regio, all zeros) | Source file. Downloaded 7 Dec 2026 (originally `csvoutput_DF_HC02_2021_…csv`) |
 
 Files removed because the notebook does not use them: the KSH CSV export (`…varmegye.csv`, same figures as the Excel file with NUTS codes), the Georgian national single-year table, the original zip of the Nepal 2011 profiles (its unpacked folder is kept) and a first extraction of Table 18 to CSV (the notebook now extracts the table itself).
 
@@ -33,20 +35,21 @@ Files removed because the notebook does not use them: the KSH CSV export (`…va
 | `nepal/boundaries_hdx_cod-ab.geojson.zip` | Nepal | `npl_admin2.geojson` (plain layer, 16 MB, A10) | 77 districts, all `Polygon` | OK. HDX COD-AB, source: Survey Department of Nepal, `valid_on` 2024-03-14, version v02. https://data.humdata.org/dataset/cod-ab-npl |
 | `greece/boundaries_simplemaps_regions.geojson` | Greece | single layer, name column `name` | 14 (13 regions + Mount Athos `Ayion Oros`) | OK. simplemaps.com (originally `gr.json`); valid shapes and a clean coverage |
 | `greece/not_used/boundaries_carto_regions.geojson` | Greece | — | 13 regions | **Not used:** neighbouring regions overlap slightly (A11) |
+| `czechia/boundaries_csu_kraje_nuts3.geojson.zip` | Czechia | `Kraje_NUTS_3_20260701.geojson`, name column `naz_kraj`, NUTS code `nuts3_kraj` | 14 regions | OK. ČSÚ, from the RÚIAN register, state of 1 July 2026 (originally `geojson.zip`); Czech national grid S-JTSK / Krovak East North (EPSG:5514), converted to EPSG:4326 in the notebook; valid shapes and a clean coverage |
 
 Notes:
 - The earlier geoBoundaries Nepal file (`geoBoundaries-NPL-ADM2-all.zip`) was **removed**. It was traced from Wikimedia Commons (boundaries "representative of 2006"), had 75 polygons with two "Bara" and two "Saptari", and was missing Parsa, Siraha and Rupandehi.
 - The HDX `_em` layers (edge-matched to neighbouring countries' borders) are not used.
 - **Pest is invalid in the HDX Hungary file:** its outer border touches itself in one point (18.9353 E, 47.5226 N). The notebook repairs it with `make_valid` (area unchanged) before simplifying.
 
-### Outputs (`data/processed/`), written by `preperation/prep_data.ipynb`
+### Outputs (`data/processed/`), written by `preparation/prep_data.ipynb`
 
 | File | Content |
 |---|---|
-| `HU-GE-NE-GR_census.csv` | 3 840 rows (Hungary 640, Georgia 384 incl. Abkhazia's 32 empty rows, Nepal 2 400, Greece 416) × 29 columns: identifiers, labels and population columns, then the features (see `data/processed/codebook.md`) |
-| `HU-GE-NE-GR_map.geojson` | 120 shapes (Hungary 20, Georgia 12, Nepal 75, Greece 13 after merging), columns `Country`, `Map_key`, `geometry`; borders simplified with `simplify_coverage` at 0.005° (about 500 m), keeping shared borders gap-free; coordinates at 5 decimals; 581 KB |
-| `HU-GR_census.csv`, `HU-GR_map.geojson` | Hungary–Greece subset of the two files above (Step 32, final project): 1 056 rows × 29 columns and 33 shapes, values unchanged; 269 KB and 247 KB |
-| `HU-GE-NE_census.csv`, `HU-GE-NE_map.geojson` | Subset without Greece (Step 32, midterm project): 3 424 rows × 29 columns and 107 shapes; identical to the files the midterm workbooks were built on; 858 KB and 453 KB |
+| `HU-GE-NE-GR-CZ_census.csv` | 4 288 rows (Hungary 640, Georgia 384 incl. Abkhazia's 32 empty rows, Nepal 2 400, Greece 416, Czechia 448) × 29 columns: identifiers, labels and population columns, then the features (see `data/processed/codebook.md`); 1 081 KB |
+| `HU-GE-NE-GR-CZ_map.geojson` | 134 shapes (Hungary 20, Georgia 12, Nepal 75, Greece 13 after merging, Czechia 14), columns `Country`, `Map_key`, `geometry`; borders simplified with `simplify_coverage` at 0.005° (about 500 m), keeping shared borders gap-free; coordinates at 5 decimals; 710 KB |
+| `final/HU-GR-CZ_census.csv`, `final/HU-GR-CZ_map.geojson` | Hungary–Greece–Czechia subset of the two files above (Step 34, final project): 1 504 rows × 29 columns and 47 shapes, values unchanged; 386 KB and 376 KB |
+| `midterm/HU-GE-NE_census.csv`, `midterm/HU-GE-NE_map.geojson` | Hungary–Georgia–Nepal subset (Step 34, midterm project): 3 424 rows × 29 columns and 107 shapes; identical to the files the midterm workbooks were built on; 858 KB and 453 KB |
 
 ---
 
@@ -58,6 +61,7 @@ Notes:
 | Georgia | 2014 | 2024 | 10 | `2014`, `2024` |
 | Nepal | 2011 | 2021 | 10 | `2011`, `2021` |
 | Greece | 2011 | 2021 | 10 | `2011`, `2021` |
+| Czechia | 2011 | 2021 | 10 | `2011`, `2021` |
 
 $t$ = latest census year − previous census year.
 
@@ -83,6 +87,11 @@ $t$ = latest census year − previous census year.
 | Greece 2021 (Census Hub) | The same | **Within 50 persons, not exact:** largest region difference 17; national 10 482 500 against the published 10 482 487 (+13) |
 | | Each 2011 → 2021 code pair is plausible (change below ±15 %) | Passed: changes from −10.3 % (West Macedonia) to +6.1 % (South Aegean) |
 | Greece map (simplemaps) | Valid shapes, clean coverage, unchanged area after dissolving Athos | Passed |
+| Czechia 2011 (`cens_11ag_r3`) | Male + female = total in every area; the 14 regions add up to the national total | Passed: 10 436 560 (5 109 766 male, 5 326 794 female) |
+| | The 5-year cells add up to the published totals | **No:** 35 627 persons (0.34 %) less, between 0.23 % (Zlín) and 0.50 % (Ústí nad Labem) per region: age not stated. Allocated in proportion (A12); afterwards every region and sex matches exactly |
+| Czechia 2021 (Census Hub) | In every region the 5-year cells (male + female) add up to the published totals by sex; the 14 regions add up to the national total | Passed: 10 524 167 (5 186 548 male, 5 337 619 female), exact; the same figures as ČSÚ's own census 2021 open data |
+| | Each region's change 2011 → 2021 is plausible (below ±15 %) | Passed: from −5.6 % (Karlovy Vary) to +9.8 % (Central Bohemia) |
+| Czechia map (ČSÚ) | Valid shapes, clean coverage after converting to EPSG:4326; all 14 map names match `Map_key` | Passed |
 
 ---
 
@@ -97,8 +106,9 @@ Master-file groups (the same for all countries, with 75+ as the top group becaus
 | Nepal 2011 (`Ind02L`) | `00 - 04` … `70 - 74`, `75 +` | already `75 +` | Column D (total) |
 | Nepal 2021 (PDF Table 18) | `00-04 Yrs.` … `90-94 Yrs.`, `95+ Yrs.`, `All Ages` | `75-79` + `80-84` + `85-89` + `90-94` + `95+` | `All Ages` |
 | Greece 2011, 2021 (Census Hub) | `Y_LT5` (= 0–4), `Y5-9` … `Y95-99`, `Y_GE100` | `Y75-79` + … + `Y95-99` + `Y_GE100` | `TOTAL`, single years (2011), wider bands (`Y_LT15`, `Y15-29`, `Y65-84`, `Y_GE85`, …) |
+| Czechia 2011 (`cens_11ag_r3`), 2021 (Census Hub) | the same labels as Greece | the same as Greece | the same as Greece; 2011: the unknown ages are allocated to the 21 groups first (A12) |
 
-Sex labels: Hungary `Férfi` / `Nő` (`Összesen` = both, drop); Georgia "Males"/"Females" (2014 file: "Male"/"Female"); Nepal `Male` / `Female`; Greece `M` / `F` (`T` = both, drop). All become `Male` / `Female`.
+Sex labels: Hungary `Férfi` / `Nő` (`Összesen` = both, drop); Georgia "Males"/"Females" (2014 file: "Male"/"Female"); Nepal `Male` / `Female`; Greece and Czechia `M` / `F` (`T` = both, drop). All become `Male` / `Female`.
 
 ---
 
@@ -290,6 +300,7 @@ The two Geostat files label two regions differently, and the map uses its own sh
 | Georgia | Tbilisi | Tbilisi (no wider unit) |
 | Nepal | Kathmandu | Kathmandu, Lalitpur, Bhaktapur |
 | Greece | Attica | Attica (Athens has no unit of its own at NUTS 2) |
+| Czechia | Prague | Prague, Central Bohemia (the region surrounding Prague, as Pest around Budapest) |
 
 All other units: `No`.
 
@@ -299,10 +310,12 @@ All other units: `No`.
 
 | Point | Decision |
 |---|---|
-| **`Map_key`** | **Map-file names**, copied exactly: the "Map name" columns of A6 (Nepal), A7 (Georgia), A8 (Hungary) and A11 (Greece). The two dissolved Nepali polygons are named **`Nawalparasi`** and **`Rukum`** (set when dissolving), the same as their `Region` |
+| **`Map_key`** | **Map-file names**, copied exactly: the "Map name" columns of A6 (Nepal), A7 (Georgia), A8 (Hungary), A11 (Greece) and A12 (Czechia). The two dissolved Nepali polygons are named **`Nawalparasi`** and **`Rukum`** (set when dissolving), the same as their `Region` |
 | Georgian `Region` names | As in A7 |
 | Greek regional level | NUTS 2 (13 regions); the 2011 codes renamed to the 2021 codes; Mount Athos in Central Macedonia (A11) |
 | Greek boundary file | `greece/boundaries_simplemaps_regions.geojson` (A11) |
+| Czech regional level | NUTS 3 (14 regions, *kraje*); NUTS 2 would give only 8 units with up to 1.9 million people, NUTS 3 matches the Hungarian counties in size (A12) |
+| Czech 2011 unknown ages | Distributed over the age groups in proportion, within region and sex (A12) |
 | Province of merged Nepali districts | Larger half in 2021: Nawalparasi → Lumbini, Rukum → Karnali (A5) |
 | HDX layer for Hungary and Nepal | Plain layers (`hun_admin1.geojson`, `npl_admin2.geojson`). Neighbouring countries are not drawn, so edge-matching doesn't matter |
 
@@ -314,6 +327,7 @@ All other units: `No`.
 | Georgia | En dash in one name; short names | `Samtskhe–Javakheti`, `Tbilisi`, `Adjara` |
 | Nepal | Merged polygons renamed when dissolving | `Nawalparasi`, `Rukum` |
 | Greece | Transliterated Greek names, accents in one; Athos dissolved into Central Macedonia | `Stereá Elláda`, `Kentriki Makedonia` |
+| Czechia | Official Czech names with accents; the word *kraj* before or after the name; Prague is "Hlavní město Praha" | `Kraj Vysočina`, `Ústecký kraj`, `Hlavní město Praha` |
 
 ---
 
@@ -344,3 +358,35 @@ Populations are the sums of the age × sex cells; 2021 includes Mount Athos in C
 - **Do not use NUTS 3:** between the two files Attica was split from 1 unit (`EL300`) into 7, and some units in Epirus and the Peloponnese were merged, so the 51 units of 2011 and the 52 of 2021 do not match one to one.
 - **2021 is not exactly additive:** the age × sex cells differ from the published totals by up to about 20 persons per region (13 nationally), most likely because of ELSTAT's confidentiality adjustment. The output is built from the cells.
 - The CARTO-based file `greece/not_used/boundaries_carto_regions.geojson` (13 regions, English names) is **not used**: its regions overlap slightly (about 1.7 km² between Western Greece and the Peloponnese), so the borders cannot be simplified without gaps or overlaps.
+
+---
+
+## A12. Region names: Czechia
+
+`Region` = the short English name of the region (*kraj*, NUTS 3). The census files have only NUTS codes; the map (ČSÚ) has the codes and the official Czech names, which are used as `Map_key`. The NUTS 3 codes and borders are the same in both censuses.
+
+| `Region` | NUTS 3 code | Map name (`naz_kraj`) | 2011 unknown age | 2011 population | 2021 population | Change |
+|---|---|---|---|---|---|---|
+| Prague | CZ010 | Hlavní město Praha | 5 824 | 1 268 796 | 1 301 432 | +2.6 % |
+| Central Bohemia | CZ020 | Středočeský kraj | 3 976 | 1 289 211 | 1 415 463 | +9.8 % |
+| South Bohemia | CZ031 | Jihočeský kraj | 2 030 | 628 336 | 631 803 | +0.6 % |
+| Plzeň | CZ032 | Plzeňský kraj | 1 730 | 570 401 | 581 436 | +1.9 % |
+| Karlovy Vary | CZ041 | Karlovarský kraj | 1 418 | 295 595 | 279 103 | −5.6 % |
+| Ústí nad Labem | CZ042 | Ústecký kraj | 4 012 | 808 961 | 789 098 | −2.5 % |
+| Liberec | CZ051 | Liberecký kraj | 1 626 | 432 439 | 435 220 | +0.6 % |
+| Hradec Králové | CZ052 | Královéhradecký kraj | 1 871 | 547 916 | 538 303 | −1.8 % |
+| Pardubice | CZ053 | Pardubický kraj | 1 661 | 511 627 | 510 037 | −0.3 % |
+| Vysočina | CZ063 | Kraj Vysočina | 1 363 | 505 565 | 497 661 | −1.6 % |
+| South Moravia | CZ064 | Jihomoravský kraj | 3 169 | 1 163 508 | 1 197 651 | +2.9 % |
+| Olomouc | CZ071 | Olomoucký kraj | 1 809 | 628 427 | 619 788 | −1.4 % |
+| Zlín | CZ072 | Zlínský kraj | 1 337 | 579 944 | 564 331 | −2.7 % |
+| Moravia-Silesia | CZ080 | Moravskoslezský kraj | 3 801 | 1 205 834 | 1 162 841 | −3.6 % |
+| **Total** | | | **35 627** | **10 436 560** | **10 524 167** | **+0.8 %** |
+
+Populations are the published totals (2011 including the persons of unknown age, which the notebook allocates to the age groups).
+
+- **Unknown age (2011):** the 2011 dataset counts people who did not state their age in the totals, but has no "unknown" age row, so the age cells add up to 35 627 persons less than the totals. The notebook distributes them over the 21 published age groups of their region and sex in proportion to each group's size, using whole persons (rounded down, the rest to the largest remainders). This assumes they have the same age structure as the rest of their region and sex; it keeps every total exact, and changes each age group by about 0.3 %. 2021 has no unknown ages in the published cells.
+- **Two providers:** 2011 is taken from the Eurostat dataset `cens_11ag_r3`, because a Census Hub export of hypercube HC46 for Czechia 2011 held only zeros (it was discarded). 2021 is taken from the Census Hub (HC02); its totals equal those of ČSÚ's own census 2021 open data (`sldb2021_vek5_pohlavi.csv`) in every region.
+- **`CZZZZ`** (extra-regio) in the 2021 file holds only zeros and is dropped.
+- **Why NUTS 3:** the 14 regions have 0.28–1.42 million inhabitants, close to the Hungarian counties and Budapest (0.18–1.73 million). NUTS 2 would give only 8 units.
+- **Capital area:** Prague is a region of its own; Central Bohemia surrounds it completely and holds most of its suburbs, so both are `Capital_area` (A9).
