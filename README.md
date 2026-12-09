@@ -6,7 +6,7 @@
 
 This project compares five countries that are at different stages of the demographic transition. Hungary is shrinking and ageing, Georgia is shaped by emigration and the pull of Tbilisi, Nepal is still young and growing while people move from the hills to the plains and the Kathmandu Valley, and Greece lost population in every mainland region between 2011 and 2021, while Attica held almost steady and the South Aegean islands grew. Czechia grew slightly over the same decade, almost entirely around its capital: the Central Bohemian Region surrounding Prague grew by about 10 %, while eight of the fourteen regions shrank. For each country it looks at where the population grew or shrank between the last two censuses, how much of the growth went to the capital region, and how the age structure differs.
 
-The repository contains the raw census and boundary downloads, one Python notebook that turns them into clean files for visualisation in Tableau, the documentation of those files, and the Tableau work of the midterm and final projects.
+The repository contains the raw census and boundary downloads, one Python notebook that turns them into clean files for visualisation, the documentation of those files, and the visualisations of the midterm and final projects (Tableau, Python and Vega).
 
 ## Team
 
@@ -52,15 +52,29 @@ The regional units were chosen so that they have roughly the same *population si
 │       └── midterm/                         midterm project: Hungary, Georgia, Nepal
 │           ├── HU-GE-NE_census.csv
 │           └── HU-GE-NE_map.geojson
-└── visualizations/          the Tableau work, one folder per team member's country
-    ├── midterm/             midterm project (Hungary, Georgia, Nepal)
+└── visualizations/          the visualisations; files named datavisu_<project>_visu_… (visualisation) or …_code_… (code)
+    ├── midterm/             midterm project (Hungary, Georgia, Nepal), one folder per team member's country
     │   ├── hungary/         datavisu_mt_visu_Cseresznyes.twbx (Tableau)
     │   ├── georgia/         datavisu_mt_visu_Siebenkees.twbx (Tableau), datavisu_mt_code_Siebenkees.ipynb and its output GE-NE_cohorts.csv
     │   └── nepal/           datavisu_mt_visu_KC.twbx (Tableau)
-    └── final/               final project (Hungary, Greece, Czechia)
-        ├── hungary/
-        ├── greece/
-        └── czechia/
+    └── final/               final project (Hungary, Greece, Czechia), one folder per tool
+        ├── handouts/
+        │   ├── datavisu_final_visu_handout_1.pdf           Tableau bar chart, with QR codes (A4)
+        │   ├── datavisu_final_visu_handout_2.pdf           the three cartograms (A4)
+        │   └── datavisu_final_visu_handout.pdf             both on A4 landscape for printing: [1 | 2], then [2 | 1];
+        │                                                   print double-sided, flip on long edge, cut in half
+        ├── python/
+        │   ├── datavisu_final_code_cartograms.ipynb        area cartograms of the three countries
+        │   └── output/
+        │       ├── datavisu_final_visu_cartogram_hungary.png   (also _greece, _czechia; 16:9, 300 dpi)
+        │       └── datavisu_final_visu_cartograms.html         click through the three cartograms
+        ├── vega/
+        │   ├── datavisu_final_visu_age_change.html             interactive chart: change by age group and region
+        │   ├── datavisu_final_visu_age_change_colorblind.html  the same with colour-blind-friendly colours
+        │   └── datavisu_final_code_age_change_spec.txt         its Vega spec (also _colorblind_spec.txt)
+        └── tableau/
+            ├── datavisu_final_visu_story.twbx                  Tableau workbook: data story, country dashboards, handout pages
+            └── datavisu_final_visu_story_simple.twbx           the same without the handout pages and images
 ```
 
 ## Data sources
@@ -132,6 +146,13 @@ The midterm workbooks were made before Greece and Czechia were added, and read t
 - `visualizations/midterm/georgia/datavisu_mt_visu_Siebenkees.twbx` and `visualizations/midterm/nepal/datavisu_mt_visu_KC.twbx` are packaged workbooks with their own copy of the data, and open as they are.
 - `visualizations/midterm/hungary/datavisu_mt_visu_Cseresznyes.twbx` holds the census data as an extract, but links the map to a folder on the author's computer. If Tableau asks for `HU-GE-NE_map.geojson`, point it to `data/processed/midterm/HU-GE-NE_map.geojson`.
 - `visualizations/midterm/georgia/datavisu_mt_code_Siebenkees.ipynb` makes `GE-NE_cohorts.csv` (cohort change, Georgia and Nepal) from `HU-GE-NE_census.csv`, which it reads from its own folder. To run it again, copy `data/processed/midterm/HU-GE-NE_census.csv` next to it, or change the path in its first code cell. Use the midterm file, not the full one: the notebook keeps every country with 10 years between censuses, which would now include Greece and Czechia.
+
+## Opening the final work
+
+Both final-project visualisations use `data/processed/final/HU-GR-CZ_census.csv` (the cartograms also its map file).
+
+- `visualizations/final/python/datavisu_final_code_cartograms.ipynb` draws, for each country, the real map next to a cartogram in which every region's area is proportional to its population at the latest census, coloured by the annual population change. It reads the processed files by a relative path, so run it from its own folder; it needs `numpy`, `pandas`, `scipy`, `shapely` and `matplotlib`, and takes about three minutes. It writes the three PNGs and the HTML page to `output/`.
+- `visualizations/final/vega/datavisu_final_visu_age_change.html` opens in a browser (it loads Vega from the internet). Choose an age group with the buttons or by dragging on the left chart; hover or click a region on the right. The data are embedded in the page. `…_colorblind.html` is the same chart with colour-blind-friendly country colours. The `…_spec.txt` files hold the Vega specs, which can be pasted into the [Vega editor](https://vega.github.io/editor/).
 
 ## Things to keep in mind
 

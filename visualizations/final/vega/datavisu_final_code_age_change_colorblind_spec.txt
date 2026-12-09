@@ -1,0 +1,1504 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Choose an age group (drag on the left or use a button) to see how it changed in every region of Czechia, Greece and Hungary, census 2011 vs 2021 (Hungary 2022).",
+  "padding": 12,
+  "autosize": "none",
+  "signals": [
+    {"name": "k", "value": 1},
+    {"name": "width", "update": "1280 * k"},
+    {"name": "height", "update": "720 * k"},
+    {
+      "name": "ageLabels",
+      "value": {"1": "0-4", "2": "5-9", "3": "10-14", "4": "15-19", "5": "20-24", "6": "25-29", "7": "30-34", "8": "35-39", "9": "40-44", "10": "45-49", "11": "50-54", "12": "55-59", "13": "60-64", "14": "65-69", "15": "70-74", "16": "75+"}
+    },
+    {
+      "name": "lowAge",
+      "value": {"1": "0", "2": "5", "3": "10", "4": "15", "5": "20", "6": "25", "7": "30", "8": "35", "9": "40", "10": "45", "11": "50", "12": "55", "13": "60", "14": "65", "15": "70", "16": "75"}
+    },
+    {
+      "name": "highAge",
+      "value": {"1": "4", "2": "9", "3": "14", "4": "19", "5": "24", "6": "29", "7": "34", "8": "39", "9": "44", "10": "49", "11": "54", "12": "59", "13": "64", "14": "69", "15": "74", "16": "+"}
+    },
+    {
+      "name": "anchor",
+      "value": 5,
+      "on": [
+        {"events": "@brushArea:mousedown", "update": "clamp(floor((x() - 80 * k) / bandwidth('ax')), 0, length(domain('ax')) - 1) + 1"}
+      ]
+    },
+    {
+      "name": "lo",
+      "value": 5,
+      "on": [
+        {"events": "@brushArea:mousedown", "update": "clamp(floor((x() - 80 * k) / bandwidth('ax')), 0, length(domain('ax')) - 1) + 1"},
+        {
+          "events": "[@brushArea:mousedown, window:mouseup] > window:mousemove",
+          "update": "min(anchor, clamp(floor((x() - 80 * k) / bandwidth('ax')), 0, length(domain('ax')) - 1) + 1)"
+        },
+        {"events": "@preset:click, @presetTxt:click", "update": "datum.lo"}
+      ]
+    },
+    {
+      "name": "hi",
+      "value": 7,
+      "on": [
+        {"events": "@brushArea:mousedown", "update": "clamp(floor((x() - 80 * k) / bandwidth('ax')), 0, length(domain('ax')) - 1) + 1"},
+        {
+          "events": "[@brushArea:mousedown, window:mouseup] > window:mousemove",
+          "update": "max(anchor, clamp(floor((x() - 80 * k) / bandwidth('ax')), 0, length(domain('ax')) - 1) + 1)"
+        },
+        {"events": "@preset:click, @presetTxt:click", "update": "datum.hi"}
+      ]
+    },
+    {
+      "name": "rangeText",
+      "update": "lo === 1 && hi === 16 ? 'of all ages' : highAge[hi] === '+' ? 'aged ' + lowAge[lo] + '+' : 'aged ' + lowAge[lo] + '-' + highAge[hi]"
+    },
+    {
+      "name": "hover",
+      "value": null,
+      "on": [
+        {"events": "@dots:mouseover", "update": "datum.r"},
+        {"events": "@dots:mouseout", "update": "null"}
+      ]
+    },
+    {
+      "name": "pinned",
+      "value": null,
+      "on": [
+        {"events": "@dots:click", "update": "pinned === datum.r ? null : datum.r"}
+      ]
+    },
+    {"name": "shown", "update": "hover || pinned"},
+    {
+      "name": "fixedScale",
+      "value": false,
+      "on": [
+        {"events": "@scaleBtn:click, @scaleTxt:click", "update": "!fixedScale"}
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "presets",
+      "values": [
+        {"i": 0, "label": "All ages", "lo": 1, "hi": 16},
+        {"i": 1, "label": "Children 0-14", "lo": 1, "hi": 3},
+        {"i": 2, "label": "Young adults 20-34", "lo": 5, "hi": 7},
+        {"i": 3, "label": "Working age 15-64", "lo": 4, "hi": 13},
+        {"i": 4, "label": "Seniors 65+", "lo": 14, "hi": 16}
+      ]
+    },
+    {
+      "name": "rows",
+      "values": [
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 1, "p": 80418, "l": 81809},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 2, "p": 63984, "l": 84699},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 3, "p": 55519, "l": 86863},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 4, "p": 68892, "l": 68354},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 5, "p": 76019, "l": 57569},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 6, "p": 85480, "l": 71126},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 7, "p": 114406, "l": 88966},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 8, "p": 118715, "l": 101323},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 9, "p": 89887, "l": 127093},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 10, "p": 83944, "l": 125508},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 11, "p": 78769, "l": 93088},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 12, "p": 90710, "l": 85313},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 13, "p": 90981, "l": 77030},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 14, "p": 66905, "l": 85076},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 15, "p": 43993, "l": 78651},
+        {"c": "Czechia", "r": "Central Bohemia", "s": "Central Bohemia", "cap": false, "j": 0.284, "o": 16, "p": 80589, "l": 102995},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 1, "p": 29853, "l": 27409},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 2, "p": 25146, "l": 27149},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 3, "p": 24400, "l": 30119},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 4, "p": 31214, "l": 25634},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 5, "p": 34122, "l": 24532},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 6, "p": 34702, "l": 28509},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 7, "p": 42429, "l": 31568},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 8, "p": 45401, "l": 33650},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 9, "p": 36319, "l": 41809},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 10, "p": 35408, "l": 44953},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 11, "p": 34617, "l": 35676},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 12, "p": 40780, "l": 34215},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 13, "p": 41198, "l": 32654},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 14, "p": 31176, "l": 36891},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 15, "p": 21022, "l": 34886},
+        {"c": "Czechia", "r": "Hradec Králové", "s": "Hradec Králové", "cap": false, "j": -0.06, "o": 16, "p": 40129, "l": 48649},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 1, "p": 16040, "l": 13230},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 2, "p": 13323, "l": 13519},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 3, "p": 13000, "l": 15837},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 4, "p": 17288, "l": 13508},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 5, "p": 19255, "l": 12351},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 6, "p": 18661, "l": 14419},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 7, "p": 22444, "l": 16686},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 8, "p": 25113, "l": 17344},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 9, "p": 20621, "l": 21448},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 10, "p": 20431, "l": 24220},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 11, "p": 19773, "l": 19793},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 12, "p": 22424, "l": 19266},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 13, "p": 22472, "l": 18101},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 14, "p": 15447, "l": 19313},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 15, "p": 11664, "l": 17819},
+        {"c": "Czechia", "r": "Karlovy Vary", "s": "Karlovy Vary", "cap": false, "j": 0.11, "o": 16, "p": 17639, "l": 22249},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 1, "p": 24873, "l": 23182},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 2, "p": 20328, "l": 22954},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 3, "p": 19641, "l": 25195},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 4, "p": 24657, "l": 20785},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 5, "p": 27986, "l": 19657},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 6, "p": 28550, "l": 23454},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 7, "p": 35064, "l": 27025},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 8, "p": 37541, "l": 28646},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 9, "p": 28861, "l": 35308},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 10, "p": 27770, "l": 37519},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 11, "p": 26397, "l": 28584},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 12, "p": 31681, "l": 26975},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 13, "p": 33901, "l": 24778},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 14, "p": 22965, "l": 28530},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 15, "p": 15071, "l": 28442},
+        {"c": "Czechia", "r": "Liberec", "s": "Liberec", "cap": false, "j": -0.225, "o": 16, "p": 27153, "l": 34186},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 1, "p": 64004, "l": 58946},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 2, "p": 55425, "l": 57655},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 3, "p": 54617, "l": 63523},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 4, "p": 71770, "l": 56076},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 5, "p": 80953, "l": 52552},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 6, "p": 77391, "l": 62721},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 7, "p": 90963, "l": 73035},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 8, "p": 97604, "l": 74185},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 9, "p": 83319, "l": 88694},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 10, "p": 85999, "l": 95313},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 11, "p": 80992, "l": 80790},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 12, "p": 87913, "l": 81868},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 13, "p": 85346, "l": 74372},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 14, "p": 65766, "l": 76709},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 15, "p": 47951, "l": 69420},
+        {"c": "Czechia", "r": "Moravia-Silesia", "s": "Moravia-Silesia", "cap": false, "j": -0.01, "o": 16, "p": 75821, "l": 96982},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 1, "p": 34263, "l": 32426},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 2, "p": 28786, "l": 31431},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 3, "p": 27612, "l": 34307},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 4, "p": 36104, "l": 29198},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 5, "p": 41080, "l": 28035},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 6, "p": 40710, "l": 33498},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 7, "p": 49899, "l": 37982},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 8, "p": 52406, "l": 39504},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 9, "p": 41504, "l": 49237},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 10, "p": 41522, "l": 51739},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 11, "p": 41264, "l": 40786},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 12, "p": 46070, "l": 40220},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 13, "p": 45270, "l": 38707},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 14, "p": 33774, "l": 41425},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 15, "p": 24463, "l": 37872},
+        {"c": "Czechia", "r": "Olomouc", "s": "Olomouc", "cap": false, "j": 0.048, "o": 16, "p": 43700, "l": 53421},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 1, "p": 28079, "l": 27308},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 2, "p": 23731, "l": 26887},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 3, "p": 23530, "l": 28561},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 4, "p": 29813, "l": 24395},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 5, "p": 33215, "l": 23765},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 6, "p": 33663, "l": 28104},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 7, "p": 41000, "l": 31234},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 8, "p": 42732, "l": 32894},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 9, "p": 33518, "l": 40797},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 10, "p": 33101, "l": 42567},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 11, "p": 32698, "l": 33224},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 12, "p": 37736, "l": 32111},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 13, "p": 36222, "l": 30673},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 14, "p": 27069, "l": 33980},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 15, "p": 19351, "l": 30309},
+        {"c": "Czechia", "r": "Pardubice", "s": "Pardubice", "cap": false, "j": 0.027, "o": 16, "p": 36169, "l": 43228},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 1, "p": 30982, "l": 30082},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 2, "p": 25135, "l": 29151},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 3, "p": 23594, "l": 31761},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 4, "p": 30429, "l": 26476},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 5, "p": 36396, "l": 26316},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 6, "p": 39495, "l": 33100},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 7, "p": 46539, "l": 38133},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 8, "p": 48537, "l": 39876},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 9, "p": 38057, "l": 47027},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 10, "p": 37759, "l": 48931},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 11, "p": 36915, "l": 38089},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 12, "p": 42184, "l": 36817},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 13, "p": 41366, "l": 34731},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 14, "p": 31888, "l": 38184},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 15, "p": 22105, "l": 34628},
+        {"c": "Czechia", "r": "Plzeň", "s": "Plzeň", "cap": false, "j": -0.104, "o": 16, "p": 39020, "l": 48134},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 1, "p": 67565, "l": 70835},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 2, "p": 46708, "l": 65865},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 3, "p": 40065, "l": 62669},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 4, "p": 55777, "l": 50866},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 5, "p": 88163, "l": 64757},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 6, "p": 114758, "l": 100205},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 7, "p": 130577, "l": 113669},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 8, "p": 113359, "l": 107896},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 9, "p": 83906, "l": 114771},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 10, "p": 81786, "l": 102356},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 11, "p": 72902, "l": 75800},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 12, "p": 85590, "l": 71962},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 13, "p": 85709, "l": 60804},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 14, "p": 69856, "l": 68657},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 15, "p": 42032, "l": 66406},
+        {"c": "Czechia", "r": "Prague", "s": "Prague", "cap": true, "j": -0.2, "o": 16, "p": 90043, "l": 103914},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 1, "p": 34214, "l": 33310},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 2, "p": 29328, "l": 32968},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 3, "p": 27873, "l": 34980},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 4, "p": 35776, "l": 30082},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 5, "p": 40149, "l": 28041},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 6, "p": 40637, "l": 33774},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 7, "p": 49524, "l": 38392},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 8, "p": 51518, "l": 40523},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 9, "p": 42034, "l": 49869},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 10, "p": 41853, "l": 51869},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 11, "p": 42323, "l": 41936},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 12, "p": 47005, "l": 41119},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 13, "p": 45782, "l": 40360},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 14, "p": 33792, "l": 42961},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 15, "p": 23492, "l": 38666},
+        {"c": "Czechia", "r": "South Bohemia", "s": "South Bohemia", "cap": false, "j": -0.051, "o": 16, "p": 43036, "l": 52953},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 1, "p": 63702, "l": 66863},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 2, "p": 51685, "l": 63262},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 3, "p": 47855, "l": 63549},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 4, "p": 63853, "l": 53245},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 5, "p": 76641, "l": 55428},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 6, "p": 85453, "l": 74096},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 7, "p": 98785, "l": 83284},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 8, "p": 97466, "l": 85793},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 9, "p": 77202, "l": 97366},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 10, "p": 76122, "l": 96055},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 11, "p": 74081, "l": 75644},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 12, "p": 81831, "l": 73231},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 13, "p": 79646, "l": 68830},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 14, "p": 63387, "l": 73094},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 15, "p": 43911, "l": 66817},
+        {"c": "Czechia", "r": "South Moravia", "s": "South Moravia", "cap": false, "j": -0.273, "o": 16, "p": 81888, "l": 101094},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 1, "p": 26668, "l": 26475},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 2, "p": 23809, "l": 25580},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 3, "p": 23522, "l": 27143},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 4, "p": 30782, "l": 24108},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 5, "p": 33191, "l": 22613},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 6, "p": 32831, "l": 26604},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 7, "p": 38525, "l": 29583},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 8, "p": 41086, "l": 31590},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 9, "p": 33691, "l": 38067},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 10, "p": 34341, "l": 40805},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 11, "p": 33797, "l": 33159},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 12, "p": 35585, "l": 33395},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 13, "p": 34779, "l": 32100},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 14, "p": 26956, "l": 32718},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 15, "p": 20093, "l": 29744},
+        {"c": "Czechia", "r": "Vysočina", "s": "Vysočina", "cap": false, "j": -0.261, "o": 16, "p": 35909, "l": 43977},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 1, "p": 30202, "l": 28928},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 2, "p": 26440, "l": 28004},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 3, "p": 25817, "l": 30367},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 4, "p": 33685, "l": 26667},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 5, "p": 37571, "l": 24798},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 6, "p": 37265, "l": 28986},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 7, "p": 44583, "l": 33522},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 8, "p": 47561, "l": 36006},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 9, "p": 38838, "l": 44023},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 10, "p": 40061, "l": 47031},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 11, "p": 38982, "l": 38048},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 12, "p": 42269, "l": 38534},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 13, "p": 40055, "l": 36735},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 14, "p": 31049, "l": 38082},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 15, "p": 23616, "l": 33712},
+        {"c": "Czechia", "r": "Zlín", "s": "Zlín", "cap": false, "j": 0.267, "o": 16, "p": 41950, "l": 50888},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 1, "p": 45917, "l": 39829},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 2, "p": 39339, "l": 40900},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 3, "p": 37047, "l": 46230},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 4, "p": 47746, "l": 40442},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 5, "p": 51432, "l": 36649},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 6, "p": 51842, "l": 42572},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 7, "p": 63665, "l": 47482},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 8, "p": 70017, "l": 49859},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 9, "p": 54849, "l": 62408},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 10, "p": 53832, "l": 68750},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 11, "p": 50808, "l": 53493},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 12, "p": 59929, "l": 51365},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 13, "p": 64070, "l": 46733},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 14, "p": 42540, "l": 52461},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 15, "p": 29307, "l": 51257},
+        {"c": "Czechia", "r": "Ústí nad Labem", "s": "Ústí nad Labem", "cap": false, "j": -0.345, "o": 16, "p": 46621, "l": 58668},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 1, "p": 187921, "l": 149764},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 2, "p": 174619, "l": 166755},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 3, "p": 169796, "l": 187690},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 4, "p": 183941, "l": 183033},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 5, "p": 224048, "l": 182352},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 6, "p": 276162, "l": 205127},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 7, "p": 321444, "l": 223260},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 8, "p": 310034, "l": 267726},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 9, "p": 310350, "l": 310462},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 10, "p": 276453, "l": 307687},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 11, "p": 266698, "l": 302457},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 12, "p": 239551, "l": 269469},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 13, "p": 221987, "l": 248693},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 14, "p": 170362, "l": 219763},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 15, "p": 167022, "l": 194375},
+        {"c": "Greece", "r": "Attica", "s": "Attica", "cap": true, "j": -0.2, "o": 16, "p": 328046, "l": 395452},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 1, "p": 25191, "l": 19064},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 2, "p": 24900, "l": 21901},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 3, "p": 25717, "l": 25315},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 4, "p": 26659, "l": 23734},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 5, "p": 29097, "l": 22010},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 6, "p": 34974, "l": 22731},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 7, "p": 39226, "l": 25499},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 8, "p": 39064, "l": 31364},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 9, "p": 41212, "l": 36439},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 10, "p": 37199, "l": 37618},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 11, "p": 36450, "l": 39312},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 12, "p": 33241, "l": 36580},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 13, "p": 31799, "l": 36208},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 14, "p": 28613, "l": 32870},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 15, "p": 31342, "l": 28865},
+        {"c": "Greece", "r": "Central Greece", "s": "Central Greece", "cap": false, "j": -0.323, "o": 16, "p": 62706, "l": 68748},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 1, "p": 96190, "l": 67374},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 2, "p": 92555, "l": 79787},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 3, "p": 95370, "l": 96048},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 4, "p": 99704, "l": 94749},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 5, "p": 109856, "l": 96102},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 6, "p": 117822, "l": 93347},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 7, "p": 137122, "l": 92903},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 8, "p": 139273, "l": 110155},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 9, "p": 145716, "l": 132141},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 10, "p": 131703, "l": 136977},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 11, "p": 126408, "l": 139812},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 12, "p": 113605, "l": 129647},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 13, "p": 104428, "l": 118791},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 14, "p": 91292, "l": 107146},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 15, "p": 102752, "l": 91735},
+        {"c": "Greece", "r": "Central Macedonia", "s": "Central Macedonia", "cap": false, "j": -0.014, "o": 16, "p": 178312, "l": 208981},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 1, "p": 36172, "l": 30280},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 2, "p": 33752, "l": 31936},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 3, "p": 33857, "l": 36170},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 4, "p": 34602, "l": 34076},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 5, "p": 38835, "l": 34046},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 6, "p": 43770, "l": 33159},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 7, "p": 49269, "l": 36093},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 8, "p": 48178, "l": 42593},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 9, "p": 48194, "l": 48197},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 10, "p": 40621, "l": 47436},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 11, "p": 38625, "l": 46442},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 12, "p": 33683, "l": 40261},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 13, "p": 33591, "l": 36958},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 14, "p": 26498, "l": 32306},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 15, "p": 27131, "l": 29996},
+        {"c": "Greece", "r": "Crete", "s": "Crete", "cap": false, "j": 0.236, "o": 16, "p": 56287, "l": 64478},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 1, "p": 30597, "l": 21761},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 2, "p": 29719, "l": 24967},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 3, "p": 30632, "l": 29575},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 4, "p": 33306, "l": 31642},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 5, "p": 36852, "l": 30709},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 6, "p": 39282, "l": 27206},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 7, "p": 42136, "l": 28005},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 8, "p": 41409, "l": 35507},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 9, "p": 42671, "l": 40034},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 10, "p": 40441, "l": 40171},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 11, "p": 39781, "l": 40475},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 12, "p": 36296, "l": 39270},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 13, "p": 34936, "l": 37896},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 14, "p": 29541, "l": 34764},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 15, "p": 36338, "l": 30366},
+        {"c": "Greece", "r": "East Macedonia and Thrace", "s": "E. Macedonia & Thrace", "cap": false, "j": 0.267, "o": 16, "p": 64245, "l": 69852},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 1, "p": 15213, "l": 11287},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 2, "p": 14340, "l": 13415},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 3, "p": 15332, "l": 15594},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 4, "p": 17689, "l": 16143},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 5, "p": 19775, "l": 15834},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 6, "p": 20060, "l": 14042},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 7, "p": 22179, "l": 14647},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 8, "p": 22456, "l": 19079},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 9, "p": 23214, "l": 21881},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 10, "p": 20792, "l": 22404},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 11, "p": 22792, "l": 22909},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 12, "p": 21871, "l": 21184},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 13, "p": 22161, "l": 22801},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 14, "p": 17854, "l": 22115},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 15, "p": 19660, "l": 20812},
+        {"c": "Greece", "r": "Epirus", "s": "Epirus", "cap": false, "j": 0.156, "o": 16, "p": 41468, "l": 45843},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 1, "p": 9964, "l": 8549},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 2, "p": 9693, "l": 9413},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 3, "p": 9977, "l": 10555},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 4, "p": 10049, "l": 9443},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 5, "p": 9949, "l": 8274},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 6, "p": 12794, "l": 9241},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 7, "p": 14764, "l": 11454},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 8, "p": 15068, "l": 13861},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 9, "p": 15869, "l": 15330},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 10, "p": 14650, "l": 15376},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 11, "p": 14789, "l": 15690},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 12, "p": 13215, "l": 14834},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 13, "p": 12872, "l": 14719},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 14, "p": 9692, "l": 12754},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 15, "p": 10577, "l": 11663},
+        {"c": "Greece", "r": "Ionian Islands", "s": "Ionian Islands", "cap": false, "j": -0.494, "o": 16, "p": 23933, "l": 23377},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 1, "p": 9723, "l": 8111},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 2, "p": 8929, "l": 9012},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 3, "p": 9310, "l": 9711},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 4, "p": 9964, "l": 9990},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 5, "p": 12875, "l": 10448},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 6, "p": 14044, "l": 9930},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 7, "p": 14377, "l": 10744},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 8, "p": 13600, "l": 13001},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 9, "p": 13855, "l": 14024},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 10, "p": 12482, "l": 13447},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 11, "p": 12145, "l": 13632},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 12, "p": 11072, "l": 12761},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 13, "p": 12486, "l": 12461},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 14, "p": 9863, "l": 11153},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 15, "p": 10239, "l": 11292},
+        {"c": "Greece", "r": "North Aegean", "s": "North Aegean", "cap": false, "j": -0.136, "o": 16, "p": 24267, "l": 25223},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 1, "p": 26600, "l": 19718},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 2, "p": 26001, "l": 22256},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 3, "p": 27020, "l": 26529},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 4, "p": 27901, "l": 25175},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 5, "p": 29001, "l": 23016},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 6, "p": 35808, "l": 23871},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 7, "p": 39962, "l": 27256},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 8, "p": 40189, "l": 32774},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 9, "p": 42672, "l": 38105},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 10, "p": 39603, "l": 39268},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 11, "p": 39551, "l": 41264},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 12, "p": 36436, "l": 39525},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 13, "p": 34371, "l": 39219},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 14, "p": 28242, "l": 36101},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 15, "p": 32064, "l": 31743},
+        {"c": "Greece", "r": "Peloponnese", "s": "Peloponnese", "cap": false, "j": -0.481, "o": 16, "p": 72482, "l": 73699},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 1, "p": 17133, "l": 16060},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 2, "p": 16482, "l": 16884},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 3, "p": 16559, "l": 18313},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 4, "p": 16056, "l": 17064},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 5, "p": 18087, "l": 15804},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 6, "p": 23522, "l": 17698},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 7, "p": 25877, "l": 20524},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 8, "p": 25261, "l": 24342},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 9, "p": 24288, "l": 26389},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 10, "p": 20426, "l": 25722},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 11, "p": 19315, "l": 24629},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 12, "p": 17678, "l": 20687},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 13, "p": 18745, "l": 19488},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 14, "p": 13751, "l": 17382},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 15, "p": 12312, "l": 16964},
+        {"c": "Greece", "r": "South Aegean", "s": "South Aegean", "cap": false, "j": -0.421, "o": 16, "p": 23523, "l": 29856},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 1, "p": 36573, "l": 26221},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 2, "p": 35158, "l": 30305},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 3, "p": 36323, "l": 36552},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 4, "p": 38407, "l": 35740},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 5, "p": 38481, "l": 32973},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 6, "p": 43874, "l": 32072},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 7, "p": 50662, "l": 33274},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 8, "p": 51245, "l": 41291},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 9, "p": 53764, "l": 49118},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 10, "p": 48380, "l": 50609},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 11, "p": 49418, "l": 51920},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 12, "p": 45164, "l": 47560},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 13, "p": 43971, "l": 47464},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 14, "p": 38937, "l": 43132},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 15, "p": 43039, "l": 38627},
+        {"c": "Greece", "r": "Thessaly", "s": "Thessaly", "cap": false, "j": -0.175, "o": 16, "p": 79366, "l": 91401},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 1, "p": 13115, "l": 8901},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 2, "p": 13514, "l": 10491},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 3, "p": 14741, "l": 12648},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 4, "p": 15332, "l": 13023},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 5, "p": 14931, "l": 12458},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 6, "p": 16910, "l": 11369},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 7, "p": 18187, "l": 11745},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 8, "p": 19550, "l": 14952},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 9, "p": 21444, "l": 17213},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 10, "p": 20495, "l": 18419},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 11, "p": 20353, "l": 20266},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 12, "p": 17850, "l": 19676},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 13, "p": 14941, "l": 19268},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 14, "p": 13525, "l": 17016},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 15, "p": 15969, "l": 13165},
+        {"c": "Greece", "r": "West Macedonia", "s": "West Macedonia", "cap": false, "j": -0.43, "o": 16, "p": 32832, "l": 33979},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 1, "p": 32851, "l": 25668},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 2, "p": 32934, "l": 28599},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 3, "p": 34795, "l": 33784},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 4, "p": 39666, "l": 35915},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 5, "p": 45310, "l": 36601},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 6, "p": 44749, "l": 32894},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 7, "p": 47270, "l": 34187},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 8, "p": 47502, "l": 40153},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 9, "p": 49417, "l": 44981},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 10, "p": 45184, "l": 46582},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 11, "p": 45161, "l": 48312},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 12, "p": 40706, "l": 44761},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 13, "p": 39481, "l": 44237},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 14, "p": 30106, "l": 39932},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 15, "p": 33720, "l": 35958},
+        {"c": "Greece", "r": "Western Greece", "s": "Western Greece", "cap": false, "j": -0.086, "o": 16, "p": 70944, "l": 75655},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 1, "p": 17730, "l": 15190},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 2, "p": 17818, "l": 15846},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 3, "p": 18271, "l": 16391},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 4, "p": 24012, "l": 17747},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 5, "p": 26865, "l": 20076},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 6, "p": 22353, "l": 20480},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 7, "p": 27180, "l": 21415},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 8, "p": 29658, "l": 20477},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 9, "p": 26791, "l": 24747},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 10, "p": 24425, "l": 29418},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 11, "p": 28509, "l": 25785},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 12, "p": 31192, "l": 23088},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 13, "p": 25372, "l": 24071},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 14, "p": 19769, "l": 26794},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 15, "p": 17448, "l": 20165},
+        {"c": "Hungary", "r": "Baranya", "s": "Baranya", "cap": false, "j": 0.218, "o": 16, "p": 29048, "l": 32332},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 1, "p": 34961, "l": 35231},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 2, "p": 36705, "l": 34158},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 3, "p": 40192, "l": 32254},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 4, "p": 46017, "l": 33894},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 5, "p": 44533, "l": 36031},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 6, "p": 40903, "l": 38385},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 7, "p": 46120, "l": 39737},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 8, "p": 49391, "l": 37974},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 9, "p": 47362, "l": 42400},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 10, "p": 43807, "l": 47873},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 11, "p": 48360, "l": 43473},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 12, "p": 52472, "l": 39815},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 13, "p": 42920, "l": 39597},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 14, "p": 33777, "l": 42129},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 15, "p": 29876, "l": 32018},
+        {"c": "Hungary", "r": "Borsod-Abaúj-Zemplén", "s": "Borsod", "cap": false, "j": -0.175, "o": 16, "p": 48870, "l": 48055},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 1, "p": 80067, "l": 67166},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 2, "p": 68658, "l": 69643},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 3, "p": 61915, "l": 72924},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 4, "p": 81626, "l": 74453},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 5, "p": 115949, "l": 93117},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 6, "p": 130178, "l": 115350},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 7, "p": 160617, "l": 128710},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 8, "p": 152923, "l": 124109},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 9, "p": 121517, "l": 138177},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 10, "p": 91850, "l": 152194},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 11, "p": 93377, "l": 121699},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 12, "p": 132002, "l": 91740},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 13, "p": 114020, "l": 80798},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 14, "p": 102808, "l": 105086},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 15, "p": 75876, "l": 87531},
+        {"c": "Hungary", "r": "Budapest", "s": "Budapest", "cap": true, "j": -0.2, "o": 16, "p": 145657, "l": 162645},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 1, "p": 24323, "l": 24453},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 2, "p": 25350, "l": 24099},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 3, "p": 26434, "l": 23704},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 4, "p": 31594, "l": 24988},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 5, "p": 30169, "l": 24980},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 6, "p": 29753, "l": 27866},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 7, "p": 37416, "l": 30838},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 8, "p": 41250, "l": 30190},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 9, "p": 37003, "l": 35785},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 10, "p": 32759, "l": 42477},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 11, "p": 36624, "l": 36443},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 12, "p": 41195, "l": 31451},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 13, "p": 34879, "l": 31687},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 14, "p": 28272, "l": 35504},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 15, "p": 23118, "l": 27306},
+        {"c": "Hungary", "r": "Bács-Kiskun", "s": "Bács-Kiskun", "cap": false, "j": 0.042, "o": 16, "p": 40192, "l": 43547},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 1, "p": 14746, "l": 13710},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 2, "p": 16843, "l": 14031},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 3, "p": 18372, "l": 14029},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 4, "p": 22394, "l": 15418},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 5, "p": 19550, "l": 15471},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 6, "p": 19045, "l": 16864},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 7, "p": 24044, "l": 17861},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 8, "p": 27677, "l": 18254},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 9, "p": 25286, "l": 21968},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 10, "p": 22447, "l": 27280},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 11, "p": 25524, "l": 23720},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 12, "p": 30504, "l": 20798},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 13, "p": 25874, "l": 20849},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 14, "p": 19881, "l": 25282},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 15, "p": 17157, "l": 19595},
+        {"c": "Hungary", "r": "Békés", "s": "Békés", "cap": false, "j": 0.087, "o": 16, "p": 30604, "l": 30092},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 1, "p": 18213, "l": 17471},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 2, "p": 19105, "l": 17399},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 3, "p": 19728, "l": 17419},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 4, "p": 26633, "l": 20060},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 5, "p": 30028, "l": 22947},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 6, "p": 25286, "l": 23833},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 7, "p": 30473, "l": 24910},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 8, "p": 33033, "l": 23993},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 9, "p": 29378, "l": 28284},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 10, "p": 24947, "l": 33309},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 11, "p": 26979, "l": 28563},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 12, "p": 32763, "l": 24019},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 13, "p": 27869, "l": 23143},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 14, "p": 22993, "l": 27684},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 15, "p": 18315, "l": 21933},
+        {"c": "Hungary", "r": "Csongrád-Csanád", "s": "Csongrád-Csanád", "cap": false, "j": 0.37, "o": 16, "p": 31713, "l": 36217},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 1, "p": 20263, "l": 20882},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 2, "p": 20703, "l": 20838},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 3, "p": 20680, "l": 20393},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 4, "p": 25842, "l": 20714},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 5, "p": 26399, "l": 20031},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 6, "p": 26276, "l": 23581},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 7, "p": 33971, "l": 27268},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 8, "p": 36053, "l": 27578},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 9, "p": 30947, "l": 33684},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 10, "p": 25877, "l": 38197},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 11, "p": 29619, "l": 31144},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 12, "p": 34261, "l": 25485},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 13, "p": 27890, "l": 25413},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 14, "p": 20988, "l": 29507},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 15, "p": 17389, "l": 22439},
+        {"c": "Hungary", "r": "Fejér", "s": "Fejér", "cap": false, "j": 0.255, "o": 16, "p": 28689, "l": 32502},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 1, "p": 21616, "l": 23547},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 2, "p": 21665, "l": 22318},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 3, "p": 20967, "l": 22903},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 4, "p": 26641, "l": 23641},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 5, "p": 27911, "l": 23386},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 6, "p": 28268, "l": 27165},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 7, "p": 37409, "l": 31127},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 8, "p": 38704, "l": 31922},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 9, "p": 32998, "l": 38445},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 10, "p": 26764, "l": 43244},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 11, "p": 29472, "l": 34765},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 12, "p": 34843, "l": 27405},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 13, "p": 29013, "l": 26254},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 14, "p": 22824, "l": 30285},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 15, "p": 18052, "l": 23708},
+        {"c": "Hungary", "r": "Győr-Moson-Sopron", "s": "Győr", "cap": false, "j": -0.058, "o": 16, "p": 30838, "l": 35830},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 1, "p": 26427, "l": 27763},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 2, "p": 28273, "l": 26138},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 3, "p": 30045, "l": 24899},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 4, "p": 37635, "l": 28924},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 5, "p": 40497, "l": 33397},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 6, "p": 34485, "l": 32482},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 7, "p": 40244, "l": 33823},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 8, "p": 42627, "l": 32452},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 9, "p": 38710, "l": 36922},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 10, "p": 33315, "l": 42135},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 11, "p": 37156, "l": 36964},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 12, "p": 40461, "l": 31494},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 13, "p": 33371, "l": 31302},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 14, "p": 25478, "l": 34162},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 15, "p": 21501, "l": 26269},
+        {"c": "Hungary", "r": "Hajdú-Bihar", "s": "Hajdú-Bihar", "cap": false, "j": 0.31, "o": 16, "p": 36496, "l": 40015},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 1, "p": 14324, "l": 14071},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 2, "p": 14987, "l": 13879},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 3, "p": 16018, "l": 13878},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 4, "p": 19227, "l": 14660},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 5, "p": 18019, "l": 15209},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 6, "p": 17195, "l": 16236},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 7, "p": 21703, "l": 17177},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 8, "p": 23559, "l": 17075},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 9, "p": 21227, "l": 20682},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 10, "p": 18610, "l": 24119},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 11, "p": 21384, "l": 20788},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 12, "p": 25107, "l": 17532},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 13, "p": 21122, "l": 17992},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 14, "p": 17045, "l": 20770},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 15, "p": 14207, "l": 16374},
+        {"c": "Hungary", "r": "Heves", "s": "Heves", "cap": false, "j": 0.11, "o": 16, "p": 25148, "l": 25450},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 1, "p": 18129, "l": 17650},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 2, "p": 19459, "l": 18178},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 3, "p": 20651, "l": 17355},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 4, "p": 23993, "l": 18631},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 5, "p": 22660, "l": 18617},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 6, "p": 21991, "l": 20435},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 7, "p": 27378, "l": 21945},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 8, "p": 29243, "l": 21125},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 9, "p": 26710, "l": 25799},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 10, "p": 23856, "l": 29199},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 11, "p": 26528, "l": 25537},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 12, "p": 31630, "l": 22284},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 13, "p": 25870, "l": 22036},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 14, "p": 20231, "l": 26132},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 15, "p": 17753, "l": 19847},
+        {"c": "Hungary", "r": "Jász-Nagykun-Szolnok", "s": "Szolnok", "cap": false, "j": 0.366, "o": 16, "p": 30512, "l": 31039},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 1, "p": 14648, "l": 14276},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 2, "p": 14809, "l": 14913},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 3, "p": 15253, "l": 14705},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 4, "p": 17841, "l": 14999},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 5, "p": 18169, "l": 15361},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 6, "p": 18987, "l": 17744},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 7, "p": 23731, "l": 19359},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 8, "p": 25233, "l": 19969},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 9, "p": 21973, "l": 23241},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 10, "p": 19092, "l": 26973},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 11, "p": 20913, "l": 22197},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 12, "p": 24343, "l": 18749},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 13, "p": 19952, "l": 18236},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 14, "p": 15733, "l": 20498},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 15, "p": 13363, "l": 15625},
+        {"c": "Hungary", "r": "Komárom-Esztergom", "s": "Komárom", "cap": false, "j": -0.189, "o": 16, "p": 20528, "l": 23786},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 1, "p": 8796, "l": 9165},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 2, "p": 10081, "l": 8693},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 3, "p": 10515, "l": 8419},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 4, "p": 11915, "l": 9442},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 5, "p": 11316, "l": 9605},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 6, "p": 11352, "l": 10181},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 7, "p": 13532, "l": 10734},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 8, "p": 15089, "l": 10565},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 9, "p": 14361, "l": 12485},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 10, "p": 13054, "l": 14911},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 11, "p": 14820, "l": 13385},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 12, "p": 16683, "l": 12148},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 13, "p": 13897, "l": 12430},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 14, "p": 11475, "l": 13672},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 15, "p": 9704, "l": 10432},
+        {"c": "Hungary", "r": "Nógrád", "s": "Nógrád", "cap": false, "j": 0.107, "o": 16, "p": 15837, "l": 16192},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 1, "p": 68754, "l": 73911},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 2, "p": 69504, "l": 75510},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 3, "p": 66011, "l": 75978},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 4, "p": 74095, "l": 73359},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 5, "p": 71187, "l": 65662},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 6, "p": 68730, "l": 70221},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 7, "p": 96307, "l": 82377},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 8, "p": 112175, "l": 90053},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 9, "p": 97422, "l": 110342},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 10, "p": 73288, "l": 129045},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 11, "p": 73570, "l": 103439},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 12, "p": 89815, "l": 76935},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 13, "p": 77446, "l": 67821},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 14, "p": 61658, "l": 79159},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 15, "p": 45495, "l": 64534},
+        {"c": "Hungary", "r": "Pest", "s": "Pest", "cap": false, "j": 0.038, "o": 16, "p": 72019, "l": 95187},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 1, "p": 13816, "l": 13009},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 2, "p": 15235, "l": 13522},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 3, "p": 16544, "l": 13264},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 4, "p": 19359, "l": 14462},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 5, "p": 17252, "l": 14744},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 6, "p": 17182, "l": 15754},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 7, "p": 22109, "l": 16346},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 8, "p": 24343, "l": 16622},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 9, "p": 22196, "l": 20785},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 10, "p": 19959, "l": 24877},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 11, "p": 23006, "l": 22048},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 12, "p": 27216, "l": 19353},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 13, "p": 22993, "l": 19955},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 14, "p": 17327, "l": 23766},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 15, "p": 14539, "l": 18588},
+        {"c": "Hungary", "r": "Somogy", "s": "Somogy", "cap": false, "j": -0.433, "o": 16, "p": 24231, "l": 26375},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 1, "p": 29517, "l": 29961},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 2, "p": 32075, "l": 28981},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 3, "p": 35692, "l": 27795},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 4, "p": 39282, "l": 30366},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 5, "p": 35015, "l": 31394},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 6, "p": 34514, "l": 33479},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 7, "p": 40350, "l": 33290},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 8, "p": 44753, "l": 33853},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 9, "p": 40089, "l": 37466},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 10, "p": 35470, "l": 44035},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 11, "p": 39970, "l": 38025},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 12, "p": 41538, "l": 32729},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 13, "p": 33745, "l": 32901},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 14, "p": 22908, "l": 34538},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 15, "p": 19875, "l": 26474},
+        {"c": "Hungary", "r": "Szabolcs-Szatmár-Bereg", "s": "Szabolcs", "cap": false, "j": -0.257, "o": 16, "p": 34479, "l": 34094},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 1, "p": 10162, "l": 9593},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 2, "p": 10807, "l": 9904},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 3, "p": 11425, "l": 9675},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 4, "p": 13741, "l": 10097},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 5, "p": 12690, "l": 9828},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 6, "p": 13213, "l": 11029},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 7, "p": 15894, "l": 12385},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 8, "p": 17725, "l": 12595},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 9, "p": 16383, "l": 14594},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 10, "p": 14830, "l": 17442},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 11, "p": 17011, "l": 15325},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 12, "p": 19884, "l": 13868},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 13, "p": 16333, "l": 14095},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 14, "p": 12127, "l": 16399},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 15, "p": 10253, "l": 12544},
+        {"c": "Hungary", "r": "Tolna", "s": "Tolna", "cap": false, "j": -0.445, "o": 16, "p": 17883, "l": 18558},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 1, "p": 10826, "l": 11194},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 2, "p": 11586, "l": 11077},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 3, "p": 11986, "l": 11036},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 4, "p": 15153, "l": 11760},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 5, "p": 14362, "l": 12065},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 6, "p": 14701, "l": 14201},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 7, "p": 19729, "l": 15479},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 8, "p": 21292, "l": 15575},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 9, "p": 18974, "l": 19575},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 10, "p": 16437, "l": 22559},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 11, "p": 17972, "l": 19509},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 12, "p": 21608, "l": 16163},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 13, "p": 18034, "l": 15790},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 14, "p": 13767, "l": 18239},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 15, "p": 11169, "l": 14366},
+        {"c": "Hungary", "r": "Vas", "s": "Vas", "cap": false, "j": 0.383, "o": 16, "p": 19033, "l": 20925},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 1, "p": 15979, "l": 14897},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 2, "p": 16499, "l": 15619},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 3, "p": 16499, "l": 15785},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 4, "p": 21193, "l": 16447},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 5, "p": 20862, "l": 15750},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 6, "p": 20902, "l": 18199},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 7, "p": 26261, "l": 19990},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 8, "p": 28289, "l": 20778},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 9, "p": 24971, "l": 25406},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 10, "p": 22551, "l": 29449},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 11, "p": 25298, "l": 24956},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 12, "p": 29013, "l": 21858},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 13, "p": 23434, "l": 22089},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 14, "p": 18625, "l": 25190},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 15, "p": 15850, "l": 19239},
+        {"c": "Hungary", "r": "Veszprém", "s": "Veszprém", "cap": false, "j": -0.248, "o": 16, "p": 25672, "l": 29709},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 1, "p": 11948, "l": 10100},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 2, "p": 12184, "l": 10942},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 3, "p": 12870, "l": 11498},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 4, "p": 15341, "l": 11990},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 5, "p": 14802, "l": 11510},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 6, "p": 15987, "l": 12826},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 7, "p": 20849, "l": 14362},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 8, "p": 22579, "l": 15265},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 9, "p": 20223, "l": 19548},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 10, "p": 18334, "l": 22993},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 11, "p": 21479, "l": 20166},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 12, "p": 24581, "l": 17696},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 13, "p": 19957, "l": 18794},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 14, "p": 15285, "l": 21628},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 15, "p": 12904, "l": 16841},
+        {"c": "Hungary", "r": "Zala", "s": "Zala", "cap": false, "j": -0.039, "o": 16, "p": 22856, "l": 24641}
+      ]
+    },
+    {
+      "name": "profile",
+      "source": "rows",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["c", "o"],
+          "fields": ["p", "l"],
+          "ops": ["sum", "sum"],
+          "as": ["p", "l"]
+        },
+        {"type": "formula", "as": "chg", "expr": "100 * (datum.l / datum.p - 1)"},
+        {"type": "formula", "as": "inSel", "expr": "datum.o >= lo && datum.o <= hi"},
+        {
+          "type": "collect",
+          "sort": {"field": "o"}
+        }
+      ]
+    },
+    {
+      "name": "regionProfile",
+      "source": "rows",
+      "transform": [
+        {"type": "filter", "expr": "datum.r === shown"},
+        {"type": "formula", "as": "chg", "expr": "100 * (datum.l / datum.p - 1)"},
+        {
+          "type": "collect",
+          "sort": {"field": "o"}
+        }
+      ]
+    },
+    {
+      "name": "sel",
+      "source": "rows",
+      "transform": [
+        {"type": "filter", "expr": "datum.o >= lo && datum.o <= hi"}
+      ]
+    },
+    {
+      "name": "regions",
+      "source": "sel",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["c", "r", "s", "cap", "j"],
+          "fields": ["p", "l"],
+          "ops": ["sum", "sum"],
+          "as": ["p", "l"]
+        },
+        {"type": "formula", "as": "chg", "expr": "100 * (datum.l / datum.p - 1)"},
+        {
+          "type": "joinaggregate",
+          "groupby": ["c"],
+          "fields": ["chg", "chg"],
+          "ops": ["max", "min"],
+          "as": ["maxChg", "minChg"]
+        },
+        {"type": "formula", "as": "extreme", "expr": "datum.chg === datum.maxChg ? 'top' : datum.chg === datum.minChg ? 'bottom' : ''"},
+        {"type": "formula", "as": "prio", "expr": "datum.r === shown ? 3 : datum.cap ? 2 : datum.extreme ? 1 : 0"}
+      ]
+    },
+    {
+      "name": "countries",
+      "source": "sel",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["c"],
+          "fields": ["p", "l"],
+          "ops": ["sum", "sum"],
+          "as": ["p", "l"]
+        },
+        {"type": "formula", "as": "chg", "expr": "100 * (datum.l / datum.p - 1)"}
+      ]
+    },
+    {
+      "name": "ext",
+      "source": "regions",
+      "transform": [
+        {
+          "type": "aggregate",
+          "fields": ["chg", "chg"],
+          "ops": ["min", "max"],
+          "as": ["mn", "mx"]
+        },
+        {"type": "formula", "as": "lo", "expr": "min(0, datum.mn) - 3"},
+        {"type": "formula", "as": "hi", "expr": "max(0, datum.mx) + 3"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": ["Czechia", "Greece", "Hungary"],
+      "range": ["#F8C530", "#39AB4A", "#46555C"]
+    },
+    {
+      "name": "ax",
+      "type": "band",
+      "domain": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "range": {
+        "signal": "[0 * k, 440 * k]"
+      },
+      "padding": 0
+    },
+    {
+      "name": "ay",
+      "type": "linear",
+      "domain": [-40, 90],
+      "range": {
+        "signal": "[420 * k, 0 * k]"
+      },
+      "zero": true
+    },
+    {
+      "name": "rx",
+      "type": "band",
+      "domain": ["Czechia", "Greece", "Hungary"],
+      "range": {
+        "signal": "[0 * k, 500 * k]"
+      },
+      "padding": 0.05
+    },
+    {
+      "name": "ry",
+      "type": "linear",
+      "domain": {
+        "signal": "fixedScale ? [-40, 90] : [data('ext')[0].lo, data('ext')[0].hi]"
+      },
+      "range": {
+        "signal": "[420 * k, 0 * k]"
+      },
+      "nice": true,
+      "zero": true
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "0 * k"},
+          "y": {"signal": "0 * k"},
+          "baseline": {"value": "top"},
+          "text": {"signal": "'How did the number of people ' + rangeText + ' change between the latest censuses (2011, 2021/22)?'"},
+          "fontSize": {"signal": "25 * k"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "name": "preset",
+      "type": "rect",
+      "from": {"data": "presets"},
+      "encode": {
+        "enter": {
+          "y": {"signal": "56 * k"},
+          "height": {"signal": "40 * k"},
+          "cornerRadius": {"signal": "20 * k"},
+          "cursor": {"value": "pointer"},
+          "stroke": {"value": "#bbb"}
+        },
+        "update": {
+          "x": {
+            "signal": "[0, 132, 314, 541, 753][datum.i] * k"
+          },
+          "width": {
+            "signal": "[120, 170, 215, 200, 150][datum.i] * k"
+          },
+          "fill": {"signal": "lo === datum.lo && hi === datum.hi ? '#333' : '#eee'"}
+        }
+      }
+    },
+    {
+      "name": "presetTxt",
+      "type": "text",
+      "from": {"data": "presets"},
+      "encode": {
+        "enter": {
+          "y": {"signal": "76 * k"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"signal": "16 * k"},
+          "fontWeight": {"value": "bold"},
+          "cursor": {"value": "pointer"}
+        },
+        "update": {
+          "x": {
+            "signal": "([0, 132, 314, 541, 753][datum.i] + [120, 170, 215, 200, 150][datum.i] / 2) * k"
+          },
+          "text": {"field": "label"},
+          "fill": {"signal": "lo === datum.lo && hi === datum.hi ? 'white' : '#333'"}
+        }
+      }
+    },
+    {
+      "name": "scaleBtn",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": {"signal": "1120 * k"},
+          "y": {"signal": "56 * k"},
+          "width": {"signal": "160 * k"},
+          "height": {"signal": "40 * k"},
+          "cornerRadius": {"signal": "20 * k"},
+          "cursor": {"value": "pointer"},
+          "stroke": {"value": "#bbb"}
+        },
+        "update": {
+          "fill": {"signal": "fixedScale ? '#555' : '#f4f4f4'"}
+        }
+      }
+    },
+    {
+      "name": "scaleTxt",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": {"signal": "1200 * k"},
+          "y": {"signal": "76 * k"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"signal": "16 * k"},
+          "cursor": {"value": "pointer"}
+        },
+        "update": {
+          "text": {"signal": "fixedScale ? 'Scale: fixed' : 'Scale: auto'"},
+          "fill": {"signal": "fixedScale ? 'white' : '#333'"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "encode": {
+        "update": {
+          "x": {"signal": "80 * k"},
+          "y": {"signal": "175 * k"},
+          "width": {"signal": "440 * k"},
+          "height": {"signal": "420 * k"}
+        }
+      },
+      "axes": [
+        {
+          "orient": "bottom",
+          "scale": "ax",
+          "labelFontSize": {"signal": "15 * k"},
+          "labelAngle": -45,
+          "labelAlign": "right",
+          "labelBaseline": "middle",
+          "title": "Age group",
+          "titleFontSize": {"signal": "17 * k"},
+          "titleFontWeight": "normal",
+          "titleColor": "#444",
+          "offset": {"signal": "4 * k"},
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {
+                  "signal": "ageLabels[datum.value]"
+                },
+                "fontWeight": {"signal": "datum.value >= lo && datum.value <= hi ? 'bold' : 'normal'"},
+                "fill": {"signal": "datum.value >= lo && datum.value <= hi ? '#111' : '#777'"}
+              }
+            }
+          }
+        },
+        {
+          "orient": "left",
+          "scale": "ay",
+          "grid": true,
+          "gridOpacity": 0.25,
+          "tickCount": 6,
+          "labelFontSize": {"signal": "16 * k"},
+          "domain": false,
+          "ticks": false,
+          "title": "Change since 2011 (%)",
+          "titleFontSize": {"signal": "17 * k"},
+          "titleFontWeight": "normal",
+          "titleColor": "#444",
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {"signal": "format(datum.value, '+d')"}
+              }
+            }
+          }
+        }
+      ],
+      "marks": [
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"signal": "0 * k"},
+              "y": {"signal": "-22 * k"},
+              "text": {"value": "Population change by age group"},
+              "fontSize": {"signal": "23 * k"},
+              "fontWeight": {"value": "bold"}
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {"signal": "(lo - 1) * bandwidth('ax')"},
+              "x2": {"signal": "hi * bandwidth('ax')"},
+              "y": {"signal": "0 * k"},
+              "y2": {"signal": "420 * k"},
+              "fill": {"value": "#000"},
+              "fillOpacity": {"value": 0.07},
+              "stroke": {"value": "#999"},
+              "strokeWidth": {"signal": "1 * k"},
+              "strokeDash": {
+                "value": [4, 3]
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"signal": "0 * k"},
+              "x2": {"signal": "440 * k"},
+              "y": {"scale": "ay", "value": 0},
+              "stroke": {"value": "#555"}
+            }
+          }
+        },
+        {
+          "type": "group",
+          "from": {
+            "facet": {"name": "line", "data": "profile", "groupby": "c"}
+          },
+          "marks": [
+            {
+              "type": "line",
+              "from": {"data": "line"},
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {"scale": "ax", "field": "o", "band": 0.5},
+                  "y": {"scale": "ay", "field": "chg"},
+                  "stroke": {"scale": "color", "field": "c"},
+                  "strokeOpacity": {"value": 0.28},
+                  "strokeWidth": {"signal": "2 * k"}
+                }
+              }
+            },
+            {
+              "type": "line",
+              "from": {"data": "line"},
+              "interactive": false,
+              "encode": {
+                "update": {
+                  "x": {"scale": "ax", "field": "o", "band": 0.5},
+                  "y": {"scale": "ay", "field": "chg"},
+                  "defined": {"signal": "datum.inSel"},
+                  "stroke": {"scale": "color", "field": "c"},
+                  "strokeWidth": {"signal": "4 * k"}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "symbol",
+          "from": {"data": "profile"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"scale": "ax", "field": "o", "band": 0.5},
+              "y": {"scale": "ay", "field": "chg"},
+              "size": {"signal": "(datum.inSel ? 90 : 25) * k * k"},
+              "fill": {"scale": "color", "field": "c"},
+              "fillOpacity": {"signal": "datum.inSel ? 1 : 0.3"},
+              "stroke": {"value": "white"}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "regionProfile"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"scale": "ax", "field": "o", "band": 0.5},
+              "y": {"scale": "ay", "field": "chg"},
+              "stroke": {"scale": "color", "field": "c"},
+              "strokeWidth": {"signal": "2.5 * k"},
+              "strokeDash": {
+                "value": [6, 4]
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "from": {"data": "regionProfile"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"scale": "ax", "field": "o", "band": 0.5},
+              "y": {"scale": "ay", "field": "chg"},
+              "size": {"signal": "30 * k * k"},
+              "fill": {"value": "white"},
+              "stroke": {"scale": "color", "field": "c"},
+              "strokeWidth": {"signal": "2 * k"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"signal": "448 * k"},
+              "x2": {"signal": "484 * k"},
+              "y": {"signal": "350 * k"},
+              "stroke": {
+                "signal": "shown ? scale('color', data('regionProfile').length ? data('regionProfile')[0].c : 'Czechia') : 'transparent'"
+              },
+              "strokeWidth": {"signal": "2.5 * k"},
+              "strokeDash": {
+                "value": [6, 4]
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"signal": "448 * k"},
+              "y": {"signal": "374 * k"},
+              "text": {
+                "signal": "shown && data('regionProfile').length ? data('regionProfile')[0].s : ''"
+              },
+              "fontSize": {"signal": "17 * k"},
+              "fontWeight": {"value": "bold"},
+              "fill": {
+                "signal": "shown && data('regionProfile').length ? scale('color', data('regionProfile')[0].c) : '#111'"
+              }
+            }
+          }
+        },
+        {
+          "name": "brushArea",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {"signal": "0 * k"},
+              "y": {"signal": "0 * k"},
+              "width": {"signal": "440 * k"},
+              "height": {"signal": "420 * k"},
+              "fill": {"value": "transparent"},
+              "cursor": {"value": "ew-resize"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "profile"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"signal": "448 * k"},
+              "y": {
+                "scale": "ay",
+                "field": "chg",
+                "offset": {"signal": "(datum.c === 'Czechia' ? -8 : datum.c === 'Hungary' ? 8 : 0) * k"}
+              },
+              "baseline": {"value": "middle"},
+              "text": {"signal": "datum.o === 16 ? datum.c : ''"},
+              "fontSize": {"signal": "17 * k"},
+              "fontWeight": {"value": "bold"},
+              "fill": {"scale": "color", "field": "c"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "encode": {
+        "update": {
+          "x": {"signal": "740 * k"},
+          "y": {"signal": "175 * k"},
+          "width": {"signal": "500 * k"},
+          "height": {"signal": "420 * k"}
+        }
+      },
+      "axes": [
+        {
+          "orient": "left",
+          "scale": "ry",
+          "grid": true,
+          "gridOpacity": 0.25,
+          "tickCount": 6,
+          "labelFontSize": {"signal": "16 * k"},
+          "domain": false,
+          "ticks": false,
+          "title": "Change since 2011 (%)",
+          "titleFontSize": {"signal": "17 * k"},
+          "titleFontWeight": "normal",
+          "titleColor": "#444",
+          "encode": {
+            "labels": {
+              "update": {
+                "text": {"signal": "format(datum.value, '+d')"}
+              }
+            }
+          }
+        }
+      ],
+      "marks": [
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"signal": "0 * k"},
+              "y": {"signal": "-22 * k"},
+              "text": {"value": "Regions"},
+              "fontSize": {"signal": "23 * k"},
+              "fontWeight": {"value": "bold"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"signal": "0 * k"},
+              "x2": {"signal": "500 * k"},
+              "y": {"scale": "ry", "value": 0},
+              "stroke": {"value": "#555"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "countries"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "scale": "rx",
+                "field": "c",
+                "offset": {"signal": "4 * k"}
+              },
+              "x2": {"signal": "scale('rx', datum.c) + bandwidth('rx') - 4 * k"},
+              "y": {"scale": "ry", "field": "chg"},
+              "stroke": {"value": "#111"},
+              "strokeWidth": {"signal": "2.5 * k"},
+              "strokeDash": {
+                "value": [6, 4]
+              }
+            }
+          }
+        },
+        {
+          "name": "dots",
+          "type": "symbol",
+          "from": {"data": "regions"},
+          "encode": {
+            "update": {
+              "x": {"signal": "scale('rx', datum.c) + bandwidth('rx') * (0.24 + 0.3 * datum.j)"},
+              "y": {"scale": "ry", "field": "chg"},
+              "size": {"signal": "(datum.cap ? 150 : 90) * k * k"},
+              "fill": {"scale": "color", "field": "c"},
+              "fillOpacity": {"value": 0.85},
+              "stroke": {"signal": "datum.cap || datum.r === shown ? '#111' : 'white'"},
+              "strokeWidth": {"signal": "(datum.cap || datum.r === shown ? 3 : 0.8) * k"},
+              "cursor": {"value": "pointer"},
+              "zindex": {"signal": "datum.cap ? 2 : datum.extreme ? 1 : 0"},
+              "tooltip": {
+                "signal": "{'title': datum.r + ' (' + datum.c + ')', 'People 2011': format(datum.p, ','), 'People 2021/22': format(datum.l, ','), 'Change': format(datum.chg, '+.1f') + ' %'}"
+              }
+            },
+            "hover": {
+              "stroke": {"value": "#000"},
+              "strokeWidth": {"signal": "3 * k"}
+            }
+          }
+        },
+        {
+          "name": "rlabels",
+          "type": "text",
+          "from": {"data": "dots"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "text": {"signal": "datum.datum.cap || datum.datum.extreme || datum.datum.r === shown ? datum.datum.s + ' ' + (abs(datum.datum.chg) < 0.5 ? '0' : format(datum.datum.chg, '+.0f')) + ' %' : ''"},
+              "fontSize": {"signal": "16 * k"},
+              "fontWeight": {"signal": "datum.datum.cap || datum.datum.r === shown ? 'bold' : 'normal'"},
+              "stroke": {"value": "white"},
+              "strokeWidth": {"signal": "4 * k"},
+              "strokeOpacity": {"value": 0.9}
+            }
+          },
+          "transform": [
+            {
+              "type": "label",
+              "size": {
+                "signal": "[545 * k + 0 * (fixedScale ? 1 : 0) + 0 * lo + 0 * hi + 0 * length(shown || ''), 430 * k]"
+              },
+              "avoidBaseMark": false,
+              "sort": {"field": "datum.datum.prio", "order": "descending"},
+              "anchor": ["right", "left", "top-right", "bottom-right", "top-left", "bottom-left", "top", "bottom", "right", "left", "top", "bottom"],
+              "offset": [6, 6, 3, 3, 3, 3, 3, 3, 14, 14, 10, 10]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "from": {"data": "rlabels"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"field": "x"},
+              "y": {"field": "y"},
+              "text": {"field": "text"},
+              "align": {"field": "align"},
+              "baseline": {"field": "baseline"},
+              "fontSize": {"field": "fontSize"},
+              "fontWeight": {"field": "fontWeight"},
+              "fill": {"value": "#111"},
+              "opacity": {"field": "opacity"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "countries"},
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {"signal": "scale('rx', datum.c) + bandwidth('rx') / 2"},
+              "y": {"signal": "444 * k"},
+              "align": {"value": "center"},
+              "text": {
+                "signal": "[datum.c, format(datum.chg, '+.1f') + ' %']"
+              },
+              "lineHeight": {"signal": "29 * k"},
+              "fontSize": {"signal": "24 * k"},
+              "fontWeight": {"value": "bold"},
+              "fill": {"scale": "color", "field": "c"}
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {}
+}
