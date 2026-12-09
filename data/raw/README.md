@@ -5,7 +5,7 @@ The original downloads, **one folder per country**. Their contents are unchanged
 - `census_<census years>_<content>.<ext>`: population counts from the statistics office
 - `boundaries_<provider>_<level>.<ext>`: region borders for the map
 
-Only `preparation/prep_data.ipynb` reads these files (Step 3 lists every path). Do not edit them; to update a source, replace the file and re-run the notebook. Links to the providers are in the main `README.md`, and the content of each file is described in `appendix.md` (A1).
+Only `preparation/prep_data.ipynb` reads these files (Step 3 lists every path). Do not edit them; to update a source, replace the file and re-run the notebook. Links to the providers are below, and the content of each file is described in `appendix.md` (A1).
 
 ```
 raw/
@@ -53,3 +53,20 @@ raw/
 | `czechia/boundaries_csu_kraje_nuts3.geojson.zip` | The 14 regions (*kraje*, NUTS 3) with NUTS codes and Czech names, from the RÚIAN register, state of 1 July 2026; layer `Kraje_NUTS_3_20260701.geojson`, Czech national grid (EPSG:5514) | ČSÚ | 26 | `geojson.zip` |
 
 The Nepal boundary zip (58 MB) and the 2011 district workbooks (40 MB) are by far the largest files.
+
+## Where to get the data
+
+| File(s) | Provider | Link | Notes |
+|---|---|---|---|
+| `hungary/census_2001-2011-2022_pop_age_sex_varmegye.xlsx` | KSH, Hungarian census database | [Table WBS002](https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBS002/N4IgFgpghgJiBcBtEAVAkgWQKIH0AKWASmgPIAiIAugDQgDOAljBAsikQKoAyOA4liQDMIWgGksANRwBBfiJAA5LNhwBlLAA0qtOhADGAFwYB7AHasaIAGYMANgYgAnOglABrBqbjwQGKAAd5CFMDRwYIFyRKAF9ooA=) | Link copied from the file's `Adatlap` sheet |
+| `georgia/census_2014_…csv`, `georgia/census_2024_…csv` | Geostat, National Statistics Office of Georgia | [geostat.ge](https://www.geostat.ge) | Census tables *Population by regions, age and sex* (2014) and *… by regions, self-governed units, 5-year age groups, urban-rural settlements and sex* (2024) |
+| `nepal/census_2011_district_profiles/` | NSO Nepal (formerly CBS) | [cbs.gov.np](https://www.cbs.gov.np) | 2011 district profiles, Table 2.2; offline copy |
+| `nepal/census_2021_national_report.pdf` | NSO Nepal | [censusnepal.cbs.gov.np](https://censusnepal.cbs.gov.np/) | *National Population and Housing Census 2021, National Report*, Vol. 01; also in the [NSO microdata catalog](https://microdata.nsonepal.gov.np/index.php/catalog/124) |
+| `greece/census_2011_…csv`, `greece/census_2021_…csv` | ELSTAT, via the Eurostat Census Hub | [Eurostat census data](https://ec.europa.eu/eurostat/web/population-demography/population-housing-censuses/information-data) | 2011: hypercube HC55; 2021: table HC02 |
+| `czechia/census_2011_…csv` | ČSÚ, via Eurostat | [Eurostat API query](https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/cens_11ag_r3/A....CZ+CZ0+CZ01+CZ02+CZ03+CZ04+CZ05+CZ06+CZ07+CZ08+CZ010+CZ020+CZ031+CZ032+CZ041+CZ042+CZ051+CZ052+CZ053+CZ063+CZ064+CZ071+CZ072+CZ080?format=SDMX-CSV&compressed=false) | Dataset `cens_11ag_r3` (*Population by sex, age group and NUTS 3 region*, 2011 census), Czech NUTS codes only |
+| `czechia/census_2021_…csv` | ČSÚ, via the Eurostat Census Hub | [Eurostat census data](https://ec.europa.eu/eurostat/web/population-demography/population-housing-censuses/information-data) | 2021: table HC02, Czechia; the same figures as ČSÚ's own [census 2021 open data](https://csu.gov.cz/produkty/vysledky-scitani-2021-otevrena-data) |
+| `hungary/boundaries_hdx_cod-ab.geojson.zip` | HDX (OCHA), COD-AB | [cod-ab-hun](https://data.humdata.org/dataset/cod-ab-hun) | Licence CC BY-IGO |
+| `georgia/boundaries_geoboundaries_adm1.zip` | geoBoundaries | [geoboundaries.org](https://www.geoboundaries.org) | Licence CC BY 3.0 (source: Wikimedia). Cite Runfola et al. (2020), *PLOS ONE*, [doi:10.1371/journal.pone.0231866](https://doi.org/10.1371/journal.pone.0231866) |
+| `nepal/boundaries_hdx_cod-ab.geojson.zip` | HDX (OCHA), COD-AB; Survey Department of Nepal | [cod-ab-npl](https://data.humdata.org/dataset/cod-ab-npl) | Version v02, valid on 2024-03-14 |
+| `greece/boundaries_simplemaps_regions.geojson` | simplemaps | [Greece GIS files](https://simplemaps.com/gis/country/gr) | Licence CC BY 4.0, credit "simplemaps.com" |
+| `czechia/boundaries_csu_kraje_nuts3.geojson.zip` | ČSÚ | *link to be added* | Layer `Kraje_NUTS_3_20260701.geojson` (state of 1 July 2026), Czech national grid S-JTSK (EPSG:5514) |
