@@ -1070,11 +1070,11 @@
         "type": "rect",
         "encode": {
           "enter": {
-            "x": {"signal": "1120 * k"},
-            "y": {"signal": "56 * k"},
-            "width": {"signal": "160 * k"},
-            "height": {"signal": "40 * k"},
-            "cornerRadius": {"signal": "20 * k"},
+            "x": {"signal": "1100 * k"},
+            "y": {"signal": "128 * k"},
+            "width": {"signal": "140 * k"},
+            "height": {"signal": "32 * k"},
+            "cornerRadius": {"signal": "16 * k"},
             "cursor": {"value": "pointer"},
             "stroke": {"value": "#bbb"}
           },
@@ -1088,11 +1088,11 @@
         "type": "text",
         "encode": {
           "enter": {
-            "x": {"signal": "1200 * k"},
-            "y": {"signal": "76 * k"},
+            "x": {"signal": "1170 * k"},
+            "y": {"signal": "144 * k"},
             "align": {"value": "center"},
             "baseline": {"value": "middle"},
-            "fontSize": {"signal": "16 * k"},
+            "fontSize": {"signal": "15 * k"},
             "cursor": {"value": "pointer"}
           },
           "update": {
@@ -1180,12 +1180,7 @@
                 "y": {"signal": "0 * k"},
                 "y2": {"signal": "420 * k"},
                 "fill": {"value": "#000"},
-                "fillOpacity": {"value": 0.07},
-                "stroke": {"value": "#999"},
-                "strokeWidth": {"signal": "1 * k"},
-                "strokeDash": {
-                  "value": [4, 3]
-                }
+                "fillOpacity": {"value": 0.06}
               }
             }
           },
@@ -1219,20 +1214,43 @@
                     "strokeWidth": {"signal": "2 * k"}
                   }
                 }
-              },
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "interactive": false,
+            "encode": {
+              "update": {
+                "x": {"signal": "(lo - 1) * bandwidth('ax')"},
+                "width": {"signal": "(hi - lo + 1) * bandwidth('ax')"},
+                "y": {"signal": "0 * k"},
+                "height": {"signal": "420 * k"},
+                "clip": {"value": true}
+              }
+            },
+            "marks": [
               {
-                "type": "line",
-                "from": {"data": "line"},
+                "type": "group",
                 "interactive": false,
-                "encode": {
-                  "update": {
-                    "x": {"scale": "ax", "field": "o", "band": 0.5},
-                    "y": {"scale": "ay", "field": "chg"},
-                    "defined": {"signal": "datum.inSel"},
-                    "stroke": {"scale": "color", "field": "c"},
-                    "strokeWidth": {"signal": "4 * k"}
+                "from": {
+                  "facet": {"name": "lineSel", "data": "profile", "groupby": "c"}
+                },
+                "marks": [
+                  {
+                    "type": "line",
+                    "from": {"data": "lineSel"},
+                    "interactive": false,
+                    "encode": {
+                      "update": {
+                        "x": {"signal": "scale('ax', datum.o) + bandwidth('ax') / 2 - (lo - 1) * bandwidth('ax')"},
+                        "y": {"scale": "ay", "field": "chg"},
+                        "stroke": {"scale": "color", "field": "c"},
+                        "strokeWidth": {"signal": "4 * k"}
+                      }
+                    }
                   }
-                }
+                ]
               }
             ]
           },
